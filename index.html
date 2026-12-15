@@ -82,6 +82,9 @@ textarea{resize:vertical;min-height:56px;overflow:hidden}
 .chip input:checked+span{background:var(--lap2);border-color:var(--lap2);color:var(--bg)}
 .chip input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
 .altro{margin-top:12px;min-height:48px}
+.up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);cursor:pointer;font-weight:500;margin-top:10px}
+.up input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.up:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.fl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.fl li{font-size:15px;color:var(--mut)}.fl li.ok{color:var(--ink)}.fl li.err{color:#a1122e}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--ln)}
 .sum{list-style:none;padding:0;margin:18px 0;display:grid;gap:6px}
 .sum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
@@ -126,7 +129,8 @@ const S=[
  ['c4','text','Ci sono pezzi che vuoi vendere solo in negozio?'],
  ['c5','text','Come vorresti dividere i pezzi sul sito?',0,'Oggi sono orecchini, collane, anelli, bracciali, spille e borse in pelle. Aggiungi, togli o cambia l\'ordine.'],
  ['c6','one','Le borse in pelle vanno online?',['Sì, tutte','Solo alcune','No']],
- ['c7','one','Come preferisci darci i dati di ogni pezzo?',['Compilo il foglio prodotti','Ho già un listino o un file: lo metto nella cartella','Li diciamo a voce, pezzo per pezzo'],'Materiale e placcatura, pietre, misure, peso, prezzo, varianti, disponibilità, storia del pezzo, cura.'],
+ ['c7','one','Come preferisci darci i dati di ogni pezzo?',['Compilo il foglio prodotti','Ho già un catalogo o un listino: lo carico qui sotto','Li diciamo a voce, pezzo per pezzo'],'Materiale e placcatura, pietre, misure, peso, prezzo, varianti, disponibilità, storia del pezzo, cura.'],
+ ['cf','files','Hai già un catalogo o un listino pronto, in PDF, Excel, Word o altro formato? Caricalo qui.',0,'Lo sistemiamo noi nel foglio prodotti. Puoi caricare più file, fino a 25 MB ciascuno; quelli più grandi mettili nella cartella Catalogo.'],
  ['c8','one','I nomi dei pezzi',['Ho un nome per ogni pezzo','Solo per alcuni','Proponeteli voi, io approvo']],
  ['c9','one','Le descrizioni dei pezzi',['Le scrivo io','Vi do qualche nota e le scrivete voi','Scrivetele voi, io approvo']],
  ['c10','text','Quali 6–8 pezzi metteresti in vetrina nella prima pagina del sito?',0,'I più venduti, o quelli che ti rappresentano di più.'],
@@ -253,6 +257,7 @@ function nav(){navEl.innerHTML=S.map((s,i)=>{const [n,t]=count(s);return `<a hre
 
 function card(sid,q){
   const [id,ty,txt,o,h]=q,nm=sid+'-'+id,hp=h?`<p class="h">${esc(h)}</p>`:'';
+  if(ty==='files')return `<div class="q"><p class="ql" id="${nm}-l">${esc(txt)}</p>${hp}<label class="up">Scegli i file da caricare<input type="file" multiple data-up="${sid}|${id}" aria-labelledby="${nm}-l"></label><ul class="fl" id="${nm}-fl" aria-live="polite"></ul></div>`;
   if(ty==='text')return `<div class="q"><label class="ql" for="${nm}">${esc(txt)}</label>${hp}<textarea id="${nm}" rows="2" data-s="${sid}" data-q="${id}"></textarea></div>`;
   const tp=ty==='one'?'radio':'checkbox';
   const ch=o.map(x=>`<label class="chip"><input type="${tp}" name="${nm}" value="${esc(x)}" data-s="${sid}" data-q="${id}"><span>${esc(x)}</span></label>`).join('');
@@ -282,6 +287,14 @@ function fill(){
     else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);
     else{el.value=v||'';if(el.tagName==='TEXTAREA')grow(el)}
   });
+  main.querySelectorAll('[data-up]').forEach(inp=>{const [s,q]=inp.dataset.up.split('|');files(s,q)});
+}
+const P={},MAX=25*1024*1024;
+function files(s,q){
+  const ul=document.getElementById(s+'-'+q+'-fl');if(!ul)return;
+  const a=(A[s]&&Array.isArray(A[s][q]))?A[s][q]:[];
+  const all=a.map(n=>({n,st:'ok'})).concat(P[s+'|'+q]||[]);
+  ul.innerHTML=all.map(o=>`<li class="${o.st}">${o.st==='ok'?'Caricato':o.st==='err'?'Non caricato':'Caricamento in corso'}: ${esc(o.n)}${o.msg?' – '+esc(o.msg):''}</li>`).join('');
 }
 function local(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
 function status(t,w){st.textContent=t;st.classList.toggle('warn',!!w)}
@@ -308,6 +321,23 @@ async function push(s){
   if(again[s]){again[s]=false;push(s)}
 }
 
+main.addEventListener('change',async e=>{
+  const inp=e.target;if(!inp.dataset||!inp.dataset.up)return;
+  const k=inp.dataset.up,[s,q]=k.split('|'),fs=[...inp.files];inp.value='';
+  for(const f of fs){
+    const it={n:f.name,st:'wait'};(P[k]=P[k]||[]).push(it);files(s,q);
+    if(!ready){it.st='err';it.msg='serve la connessione: mettilo nella cartella Catalogo';files(s,q);continue}
+    if(f.size>MAX){it.st='err';it.msg='troppo grande (massimo 25 MB): mettilo nella cartella Catalogo';files(s,q);continue}
+    try{
+      const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f)});
+      const r=await fetch(API,{method:'POST',body:JSON.stringify({key:KEY,type:'file',name:f.name,mime:f.type||'application/octet-stream',data})});
+      const j=await r.json();if(!j.ok)throw new Error('no');
+      P[k]=P[k].filter(x=>x!==it);A[s]=A[s]||{};A[s][q]=(Array.isArray(A[s][q])?A[s][q]:[]).concat(f.name);
+      local();queue(s);nav();bar();
+    }catch(err){it.st='err';it.msg='riprova, oppure mettilo nella cartella Catalogo'}
+    files(s,q);
+  }
+});
 main.addEventListener('input',e=>{
   const el=e.target,q=el.dataset&&el.dataset.q;if(!q)return;
   const s=el.dataset.s;A[s]=A[s]||{};
