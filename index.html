@@ -38,7 +38,7 @@ a{color:var(--lap2)}button,input,textarea{font:inherit;color:inherit}
   <div class="in">
     <h1>Il nuovo sito di Monnaluna</h1>
     <p>Ciao Giovanna, questa è la seconda parte, con le cose che ancora ci mancano. Le risposte che ci hai già dato sono salvate: non serve rifarle.</p>
-    <p>La parte più importante sono <b>i pezzi</b>: una scheda per ognuno, con le sue foto. Le risposte si salvano da sole, quindi puoi fermarti e riprendere quando vuoi, anche da un altro dispositivo. Se qualcosa non è chiaro, lascialo in bianco e ne parliamo.</p>
+    <p>La parte più importante sono <b>i pezzi</b>: una scheda per ognuno, con le sue foto. Le risposte si salvano da sole, quindi puoi fermarti e riprendere quando vuoi, anche da un altro dispositivo. Se qualcosa non è chiaro, lascialo in bianco e ne parliamo. Ci servirebbe tutto entro domenica.</p>
     <div class="meter" aria-hidden="true"><i id="bar"></i></div>
     <div class="row"><b id="tot"></b><span id="st" role="status">Collegamento in corso…</span></div>
     <div class="row"><button class="btn2" type="button" data-copy>Copia le risposte</button></div>
@@ -154,7 +154,7 @@ const TIPI={
 const EXTRA={"Anello":["L'anello è",["Regolabile","Su misura"]],"Orecchini":["Chiusura",["A perno","A perno, o a clip su richiesta"]]};
 const VETRINA=["Helix","Cosmos","Croce","Crystal Braid","Crystal Cascade","Dew Drop","Baguette"];
 
-/* [id, tipo, domanda, scelte, aiuto, cartella] */
+/* [id, tipo, domanda, scelte (per i file: testo del campo note), aiuto, cartella, nascosta] */
 const S=[
 {id:"pezzi",t:"I pezzi da mettere online",i:"Una scheda per ogni pezzo: meno di 50 per cominciare, dalle collezioni che vendi di più. Bastano anche solo tipo, nome, prezzo e foto: il resto, se manca, lo completiamo noi. I testi in inglese li scriviamo noi partendo dalle tue parole, anche in italiano.",pz:1,q:[]},
 {id:"tempi",t:"Tempi e varianti",i:"Due cose che decidono come costruiamo le schede dei pezzi.",q:[
@@ -164,7 +164,6 @@ const S=[
  ["t4","one","Chi compra più pezzi dello stesso set ha uno sconto?",["Sì","No"],"Se sì, scrivi sotto di quanto."]
 ]},
 {id:"sped2",t:"Spedizioni",i:"Le ultime cose: i costi per i clienti te li proponiamo noi.",q:[
- ["s1","text","Misure della quarta scatola, e peso di un pacco pronto più o meno",0,"Le altre tre ce le hai già date: 5×5×2,5, 7×7×2,5 e 9×9×2,5 cm."],
  ["s2","one","Assicuri le spedizioni?",["Sì, sempre","Sì, sopra un certo valore","No"],"Se sopra un certo valore, scrivi sotto quale."],
  ["s3","one","Fuori dall'Unione Europea, dazi e tasse del paese di arrivo…",["Li paga il cliente all'arrivo","Li includo nel prezzo","Ne parliamo"]],
  ["s4","one","I clienti possono ritirare in negozio gli ordini fatti online?",["Sì, gratis","No"]],
@@ -179,10 +178,9 @@ const S=[
  ["r6","one","I pezzi in saldo seguono le stesse regole?",["Sì","No, niente reso sui saldi"]],
  ["r7","text","Rifai la placcatura dopo qualche anno? Gratis o a pagamento, ed entro quanto tempo?"]
 ]},
-{id:"sicur2",t:"Sicurezza dei bijoux",i:"Per vendere bijoux in Europa servono due cose: sul sito, chi produce i pezzi e come curarli; a te, i documenti dei fornitori su nichel, piombo e cadmio. I documenti non vanno pubblicati: li tieni tu per eventuali controlli.",q:[
+{id:"sicur2",t:"Sicurezza dei bijoux",i:"Sul sito va scritto chi produce i pezzi e come curarli. Bastano poche righe.",q:[
  ["k1","one","Sul sito il produttore dei pezzi è Flamor S.r.l.?",["Sì","No: scrivo sotto chi è"],"Producete voi in laboratorio; la placcatura è fatta fuori."],
- ["k2","one","Hai le dichiarazioni o i test dei fornitori di metallo e placcatura su nichel, piombo e cadmio?",["Sì, li carico qui sotto","Li chiedo ai fornitori","Non so cosa siano: ne parliamo"]],
- ["k2f","files","Carica qui i documenti dei fornitori",0,"Restano privati, nella cartella Documenti.","documenti"],
+ ["k2","one","Hai le dichiarazioni dei fornitori su nichel, piombo e cadmio?",["Sì","No","Non so"],"Non servono per il sito e non devi mandarcele: ci basta sapere se le hai."],
  ["k3","text","Hai pezzi senza nichel, con un documento che lo dimostri?"],
  ["k4","text","Come si curano i pezzi, e cosa li rovina?",0,"Per esempio profumo, acqua, come conservarli. Cosa può rovinare la cataforesi?"]
 ]},
@@ -205,18 +203,16 @@ const S=[
  ["w9","one","I rivenditori possono ordinare anche i pezzi su ordinazione, o solo quelli pronti?",["Tutti e due","Solo i pezzi pronti"]],
  ["w10","one","Ci sono pezzi pronti da tenere solo per il negozio?",["Sì","No"],"I pezzi pronti sono gli stessi per negozio, sito e rivenditori: chi compra prima li prende."],
  ["w11","one","Chiedi un acconto per le produzioni grandi?",["Sì","No"],"Se sì, scrivi sotto quanto."],
- ["w12","files","Il listino wholesale",0,0,"catalogo"]
+ ["w12","files","Il listino wholesale, se è un file diverso da quello dei pezzi",0,0,"catalogo"]
 ]},
-{id:"mater",t:"Foto e documenti",i:"Caricali qui, oppure trascinali direttamente nella cartella Drive indicata sotto ogni voce: vanno bene tutti e due i modi. Foto originali, non passate da WhatsApp che le rimpicciolisce. Per i video e i file sopra i 25 MB usa la cartella Drive.",q:[
- ["m1","files","Il catalogo PDF con i prezzi wholesale e retail, e il listino dei prezzi al pubblico",0,0,"catalogo"],
- ["m2","files","Le foto dei campioni dei colori dei cristalli",0,0,"campioni"],
- ["m2t","text","I nomi dei colori, come li usi tu",0,"Avevi scritto: emerald, peridot, crystal, sapphire, Montana blue, violet, light rose, rose, siam, red velvet, jet. Correggi o aggiungi."],
+{id:"mater",t:"Foto e documenti",i:"Tutto il resto che ci serve, oltre alle foto dei pezzi (quelle vanno nelle loro schede). Carica qui, oppure trascina direttamente nella cartella Drive indicata sotto ogni voce: vanno bene tutti e due i modi. Foto originali, non passate da WhatsApp che le rimpicciolisce. Per i video e i file sopra i 25 MB usa la cartella Drive.",q:[
+ ["m1","files","Il file con i dati dei pezzi",0,0,"catalogo",1],
+ ["m2","files","Le foto dei campioni dei colori dei cristalli","Se i nomi dei colori sono diversi da quelli nelle schede dei pezzi, scrivili qui","Una foto in cui si vedano bene i colori, con il nome di ognuno.","campioni"],
  ["m3","files","Le foto del servizio sposa del 3 giugno",0,"Anche tante: scegliamo noi le migliori.","matrimoni"],
  ["m4","files","Le foto dei pezzi indossati dalle modelle",0,0,"indossate"],
  ["m5","files","Foto e video del laboratorio, del negozio e delle storie «Production»",0,0,"lab"],
- ["m6","files","Gli articoli di Forbes, La Nazione e The Florentine",0,"Se li hai come link, scrivili qui sotto.","documenti"],
- ["m6t","text","Link agli articoli"],
- ["m7","files","Il file con i contatti della newsletter",0,0,"documenti"]
+ ["m6","files","Gli articoli di Forbes, La Nazione e The Florentine","Oppure scrivi qui i link agli articoli",0,"documenti"],
+ ["m7","files","Il file con i contatti della newsletter",0,"Quello Excel: gli iscritti di Wix li prendiamo noi.","documenti"]
 ]},
 {id:"fine2",t:"Ultime cose",i:"Quello che lasci in bianco lo vediamo insieme a voce.",q:[
  ["u1","one","Sconto di benvenuto per chi si iscrive alla newsletter?",["Sì","No","Decidete voi"],"Se sì, scrivi sotto quanto."],
@@ -241,15 +237,17 @@ const OPEN=new Set();
 
 const has=v=>Array.isArray(v)?v.length>0:!!(v&&String(v).trim());
 const plist=()=>Object.values(A.pezzi).sort((a,b)=>(a.o||0)-(b.o||0));
-function count(s){if(s.pz){const n=plist().length;return [n?1:0,1]}const a=A[s.id]||{};let n=0;s.q.forEach(q=>{if(has(a[q[0]])||has(a[q[0]+"_x"]))n++});return [n,s.q.length]}
-const TOT=S.reduce((t,s)=>t+(s.pz?1:s.q.length),0);
+function count(s){if(s.pz){const n=plist().length;return [n?1:0,1]}const a=A[s.id]||{},vis=s.q.filter(q=>!q[6]);let n=0;vis.forEach(q=>{if(has(a[q[0]])||has(a[q[0]+"_x"]))n++});return [n,vis.length]}
+const TOT=S.reduce((t,s)=>t+(s.pz?1:s.q.filter(q=>!q[6]).length),0);
 function bar(){let n=0;S.forEach(s=>{n+=count(s)[0]});$("#bar").style.width=(n/TOT*100)+"%";const p=plist().length;$("#tot").textContent=p+(p===1?" pezzo":" pezzi")+" · "+n+" risposte su "+TOT}
 function nav(){navEl.innerHTML=S.map((s,i)=>{const [n,t]=count(s);const c=s.pz?plist().length+"":n+"/"+t;return `<a href="#${s.id}" class="${s.id===cur?"on":""} ${n===t?"ok":""}"${s.id===cur?' aria-current="page"':""}><span class="n">${i+1}</span><span>${esc(s.t)}</span><span class="c">${c}</span></a>`}).join("")}
 
 function dlink(f){const d=DR[f];return d?`<a class="dl" href="${d[1]}" target="_blank" rel="noopener">oppure apri la cartella «${esc(d[0])}» su Drive ↗</a>`:""}
 function card(sid,q){
-  const [id,ty,txt,o,h,f]=q,nm=sid+"-"+id,hp=h?`<p class="h">${esc(h)}</p>`:"";
-  if(ty==="files")return `<div class="q"><p class="ql" id="${nm}-l">${esc(txt)}</p>${hp}<div class="upr"><label class="up">Scegli i file<input type="file" multiple data-up="${sid}|${id}" data-fold="${f}" aria-labelledby="${nm}-l"></label>${dlink(f)}</div><ul class="fl" id="fl-${sid}-${id}" aria-live="polite"></ul></div>`;
+  const [id,ty,txt,o,h,f,hide]=q,nm=sid+"-"+id,hp=h?`<p class="h">${esc(h)}</p>`:"";
+  if(hide)return "";
+  if(ty==="files")return `<div class="q"><p class="ql" id="${nm}-l">${esc(txt)}</p>${hp}<div class="upr"><label class="up">Scegli i file<input type="file" multiple data-up="${sid}|${id}" data-fold="${f}" aria-labelledby="${nm}-l"></label>${dlink(f)}</div><ul class="fl" id="fl-${sid}-${id}" aria-live="polite"></ul>`+
+   (o?`<textarea class="altro" rows="1" aria-label="${esc(o)}" placeholder="${esc(o)}" data-s="${sid}" data-q="${id}_x"></textarea>`:"")+`</div>`;
   if(ty==="text")return `<div class="q"><label class="ql" for="${nm}">${esc(txt)}</label>${hp}<textarea id="${nm}" rows="2" data-s="${sid}" data-q="${id}"></textarea></div>`;
   const tp=ty==="one"?"radio":"checkbox";
   const ch=o.map(x=>`<label class="chip"><input type="${tp}" name="${nm}" value="${esc(x)}" data-s="${sid}" data-q="${id}"><span>${esc(x)}</span></label>`).join("");
