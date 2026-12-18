@@ -232,7 +232,7 @@ const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 let A={};
 try{A=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){A={}}
 A.pezzi=A.pezzi||{};A._del=A._del||[];Object.values(A.pezzi).forEach(p=>{if(!Array.isArray(p.colx))p.colx=clean(p.colx);delete p.cod});
-const API="https://script.google.com/macros/s/AKfycbw_SfD2WHuvBBuRLevHbQyQjZSGsXAHPeqI1nU7hAZRQIj2wKANDggKhdMvOScahk30/exec",KEY="monnaluna-2026";
+const API="https://script.google.com/macros/s/AKfycbwXqKiWyDlMfZUrGqY-Nz2zoLZAeBSWCMiZN1M5LKwC4_65KP0-_CvonCGjTmJM1l3nHg/exec",KEY="monnaluna-2026";
 let ready=false,mode="wait",cur=S[0].id;
 const OPEN=new Set();
 
