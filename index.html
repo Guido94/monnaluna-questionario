@@ -5,50 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Monnaluna · il nuovo sito</title>
-<meta name="claude:search" content="Questionario interattivo per raccogliere le informazioni con cui costruire il nuovo sito e lo shop online di un marchio di bijoux fatti a mano. Si risponde sezione per sezione con scelte rapide o a parole proprie; le risposte si salvano da sole e si possono copiare. Pagina semplice, sfondo bianco e testi neri, con l'elenco delle sezioni a lato. Simile a un brief o a un modulo di onboarding per un cliente.">
+<meta name="claude:search" content="Modulo per raccogliere le ultime informazioni e i materiali per il nuovo sito di un marchio di bijoux fatti a mano. Si inseriscono i pezzi uno per uno, con misure, colori, finiture, disponibilità e foto, e si risponde alle domande rimaste aperte; foto e documenti si caricano direttamente. Pagina semplice, sfondo bianco e testi neri, con l'elenco delle sezioni a lato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--lap2:#111;--st:#f3f3f3;--ln:#dcdcdc;--ac:#111;--card:#fff}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--lap2:#111;--st:#f3f3f3;--ln:#dcdcdc;--ac:#111;--card:#fff;--err:#a1122e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 a{color:var(--lap2)}button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent}
-.btn{background:var(--lap2);color:var(--bg)}.btn2{background:transparent;border-color:var(--ln);color:var(--ink)}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent;background:none}
+.btn{background:var(--lap2);color:var(--bg)}.btn2{border-color:var(--ln);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.band{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--ln)}
+.band{border-bottom:1px solid var(--ln)}
 .band .in{max-width:1240px;margin:auto;padding:40px 20px 28px}
 .band h1{font-size:clamp(36px,6vw,54px)}
-.band p{max-width:64ch;margin:.7em 0 0}
+.band p{max-width:66ch;margin:.7em 0 0}
 .meter{height:6px;background:var(--st);border-radius:99px;overflow:hidden;margin-top:22px;max-width:560px}
 .meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font-size:15px}
 .row b{font-weight:500}
-#st{color:var(--mut)}#st.warn{color:#a1122e}
+#st{color:var(--mut)}#st.warn{color:var(--err)}
 </style>
 <header class="band">
   <div class="in">
-    <div>
-      <h1>Il nuovo sito di Monnaluna</h1>
-      <p>Ciao Giovanna, qui raccogliamo tutto quello che ci serve per costruire il sito e lo shop. Rispondi quando vuoi, anche un po' alla volta: le risposte si salvano da sole. Se una domanda non è chiara, lasciala in bianco e ne parliamo a voce.</p>
-      <p>Foto e documenti vanno nelle cartelle indicate in ogni sezione. Pagamenti, Google e social li sistemeremo più avanti insieme, se servirà.</p>
-      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
-      <div class="row">
-        <b id="tot">0 risposte</b>
-        <span id="st" role="status">Collegamento in corso…</span>
-      </div>
-      <div class="row">
-        <button class="btn2" type="button" data-copy>Copia le risposte</button>
-      </div>
-    </div>
+    <h1>Il nuovo sito di Monnaluna</h1>
+    <p>Ciao Giovanna, questa è la seconda parte, con le cose che ancora ci mancano. Le risposte che ci hai già dato sono salvate: non serve rifarle.</p>
+    <p>La parte più importante sono <b>i pezzi</b>: una scheda per ognuno, con le sue foto. Le risposte si salvano da sole, quindi puoi fermarti e riprendere quando vuoi, anche da un altro dispositivo. Se qualcosa non è chiaro, lascialo in bianco e ne parliamo.</p>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    <div class="row"><b id="tot"></b><span id="st" role="status">Collegamento in corso…</span></div>
+    <div class="row"><button class="btn2" type="button" data-copy>Copia le risposte</button></div>
   </div>
 </header>
 
@@ -60,19 +53,17 @@ nav a:hover{background:var(--st)}
 nav a.on{background:var(--st);box-shadow:inset 0 0 0 1px var(--ln);font-weight:500}
 nav .n,nav .c{font-size:13px;color:var(--mut)}
 nav a.ok .c{color:var(--ac);font-weight:500}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav a{flex:none;grid-template-columns:auto auto auto;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln)}nav a.on{background:var(--lap2);color:var(--bg)}nav a.on .n,nav a.on .c{color:var(--bg)}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}nav a{flex:none;grid-template-columns:auto auto auto;box-shadow:inset 0 0 0 1px var(--ln)}nav a.on{background:var(--lap2);color:var(--bg)}nav a.on .n,nav a.on .c{color:var(--bg)}}
 main{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:30px clamp(16px,4vw,44px) 34px}
 main h2{font-size:clamp(32px,4.4vw,44px)}
 .kick{font-size:14px;color:var(--mut);margin:0 0 6px}
 .intro{color:var(--mut);max-width:66ch;margin:.6em 0 0}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--st);text-decoration:none;color:var(--lap2);font-weight:500}
 .note{background:var(--st);padding:14px 18px;border-radius:12px;margin:18px 0 6px;max-width:72ch}
 .q{border:0;border-top:1px solid var(--ln);margin:0;padding:22px 0;min-inline-size:0}
 .q:first-of-type{margin-top:18px}
 .ql{display:block;font-weight:500;font-size:17px;margin:0 0 4px;padding:0;max-width:70ch}
 .h{color:var(--mut);font-size:14px;margin:0 0 6px;max-width:70ch}
-textarea,.altro{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);margin-top:8px;line-height:1.5}
+textarea,.altro,.in1{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);margin-top:8px;line-height:1.5}
 textarea{resize:vertical;min-height:56px;overflow:hidden}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{position:relative;display:inline-flex}
@@ -81,9 +72,12 @@ textarea{resize:vertical;min-height:56px;overflow:hidden}
 .chip input:checked+span{background:var(--lap2);border-color:var(--lap2);color:var(--bg)}
 .chip input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
 .altro{margin-top:12px;min-height:48px}
-.up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);cursor:pointer;font-weight:500;margin-top:10px}
+.upr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);cursor:pointer;font-weight:500}
 .up input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.up:focus-within{outline:3px solid var(--ac);outline-offset:2px}
-.fl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.fl li{font-size:15px;color:var(--mut)}.fl li.ok{color:var(--ink)}.fl li.err{color:#a1122e}
+.up.off{opacity:.45;pointer-events:none}
+.dl{font-size:15px}
+.fl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}.fl li{font-size:15px;color:var(--mut)}.fl li.ok{color:var(--ink)}.fl li.err{color:var(--err)}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--ln)}
 .sum{list-style:none;padding:0;margin:18px 0;display:grid;gap:6px}
 .sum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
@@ -94,9 +88,33 @@ textarea{resize:vertical;min-height:56px;overflow:hidden}
 #box div{background:var(--card);border-radius:16px;padding:22px;width:min(720px,100%)}
 #box textarea{height:50vh;overflow:auto}
 </style>
+<style>
+.pzbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.sugg{margin-top:14px}
+.sugg .chips button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px dashed var(--ink);background:var(--bg);cursor:pointer}
+.pz{border:1px solid var(--ln);border-radius:14px;margin-top:14px;background:var(--bg)}
+.pz.open{border-color:var(--ink)}
+.pzh{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 16px;flex-wrap:wrap}
+.pzh .t{font-weight:500}.pzh .m{display:block;color:var(--mut);font-size:14px}
+.pzh .m.miss{color:var(--err)}
+.pzb{padding:4px 16px 18px;border-top:1px solid var(--ln)}
+.pzb[hidden]{display:none}
+.blk{padding-top:16px}
+.blk>.ql{font-size:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 14px}
+.fld{display:block;margin-top:8px}
+.fld>span{display:block;font-size:14px;color:var(--mut)}
+.fld>span b{color:var(--ink);font-weight:500}
+.in1{margin-top:4px;min-height:48px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500;margin-top:12px}
+.ck input{width:24px;height:24px;accent-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+.danger{color:var(--err);border-color:var(--err)}
+.empty{color:var(--mut);margin-top:18px}
+</style>
 <div class="wrap">
   <nav id="nav" aria-label="Sezioni"></nav>
-  <main id="main"><p>Caricamento delle domande…</p></main>
+  <main id="main"><p>Caricamento…</p></main>
 </div>
 <div id="box" hidden>
   <div role="dialog" aria-modal="true" aria-labelledby="boxt">
@@ -109,279 +127,388 @@ textarea{resize:vertical;min-height:56px;overflow:hidden}
 
 <script>
 {
-const D={
-  cat:'https://drive.google.com/drive/folders/1bVlXFeJzwA5YKDaUbh5mxTnOZ_QpVO4v',
-  foglio:'https://docs.google.com/spreadsheets/d/1iuxAnc3FU1-AUMYubSH7Gg1pXxWB6n1eNCBaGVyaYvQ/edit',
-  prod:'https://drive.google.com/drive/folders/1M1aCW-6XHThkXKm5QarsoACYYkR6Lkln',
-  ind:'https://drive.google.com/drive/folders/1AW1_rHAA_qNIopAGK-TQPLyuR4rWEiiD',
-  lab:'https://drive.google.com/drive/folders/1vobR4E98xdu5tZVNLj_z4JJq6V_50USc',
-  mat:'https://drive.google.com/drive/folders/1o107UwthKnzUV_2DsuofOrvHpE1TYkbX',
-  camp:'https://drive.google.com/drive/folders/15mn49bzbkLQ29N-I524LD5LK21lGO34M',
-  doc:'https://drive.google.com/drive/folders/13BLbc17E5qt3rF-ehNmF7OAuCZsuCyRr'
+const DR={
+  catalogo:["1 Catalogo","https://drive.google.com/drive/folders/1bVlXFeJzwA5YKDaUbh5mxTnOZ_QpVO4v"],
+  prodotti:["2 Foto prodotti","https://drive.google.com/drive/folders/1M1aCW-6XHThkXKm5QarsoACYYkR6Lkln"],
+  indossate:["3 Foto indossate","https://drive.google.com/drive/folders/1AW1_rHAA_qNIopAGK-TQPLyuR4rWEiiD"],
+  lab:["4 Laboratorio e negozio","https://drive.google.com/drive/folders/1vobR4E98xdu5tZVNLj_z4JJq6V_50USc"],
+  matrimoni:["5 Matrimoni","https://drive.google.com/drive/folders/1o107UwthKnzUV_2DsuofOrvHpE1TYkbX"],
+  campioni:["6 Campioni colori pietre","https://drive.google.com/drive/folders/15mn49bzbkLQ29N-I524LD5LK21lGO34M"],
+  documenti:["7 Documenti","https://drive.google.com/drive/folders/13BLbc17E5qt3rF-ehNmF7OAuCZsuCyRr"]
 };
-const NS='Non lo so';
+const FIN=["Oro giallo","Oro bianco","Oro rosa"];
+const COL=["Emerald","Peridot","Crystal","Sapphire","Montana blue","Violet","Light rose","Rose","Siam","Red velvet","Jet"];
+const TIPI={
+  "Anello":[["w","Larghezza"],["h","Altezza"]],
+  "Orecchini":[["l","Lunghezza"],["w","Larghezza"]],
+  "Collana":[["l","Lunghezza della catena"],["e","Allungamento"],["ph","Pendente: altezza"],["pw","Pendente: larghezza"]],
+  "Bracciale":[["l","Lunghezza"],["e","Allungamento"],["w","Larghezza"]],
+  "Spilla":[["h","Altezza"],["w","Larghezza"]],
+  "Altro":[["l","Lunghezza"],["w","Larghezza"]]
+};
+const EXTRA={"Anello":["L'anello è",["Regolabile","Su misura"]],"Orecchini":["Chiusura",["A perno","A perno, o a clip su richiesta"]]};
+const VETRINA=["Helix","Cosmos","Croce","Crystal Braid","Crystal Cascade","Dew Drop","Baguette"];
+
+/* [id, tipo, domanda, scelte, aiuto, cartella] */
 const S=[
-{id:'catalogo',t:'Catalogo e prodotti',i:'Lo shop lo prepara Guido: a te chiediamo cosa mettere online e i dati di ogni pezzo. Nella cartella Catalogo trovi il foglio prodotti, con le colonne da riempire e una riga di esempio.',d:[['Cartella Catalogo',D.cat],['Foglio prodotti',D.foglio]],q:[
- ['cf','files','Hai già un catalogo o un listino pronto, in PDF, Excel, Word o altro formato? Caricalo qui.',0,'Lo sistemiamo noi nel foglio prodotti. Puoi caricare più file, fino a 25 MB ciascuno; quelli più grandi mettili nella cartella Catalogo.'],
- ['c1','one','Il catalogo che hai oggi su Wix è aggiornato?',['Sì, è come in negozio','In parte','No, è vecchio',NS]],
- ['c2','text','Cosa manca su Wix, o cosa andrebbe tolto?'],
- ['c3','one','Quanti pezzi vorresti online all\'inizio, più o meno?',['Meno di 50','50–150','150–300','Più di 300',NS]],
- ['c4','text','Ci sono pezzi che vuoi vendere solo in negozio?'],
- ['c5','text','Come vorresti dividere i pezzi sul sito?',0,'Oggi sono orecchini, collane, anelli, bracciali, spille e borse in pelle. Aggiungi, togli o cambia l\'ordine.'],
- ['c6','one','Le borse in pelle vanno online?',['Sì, tutte','Solo alcune','No']],
- ['c7','one','Come preferisci darci i dati di ogni pezzo?',['Compilo il foglio prodotti','Ho già un catalogo o un listino: l\'ho caricato nella prima domanda','Li diciamo a voce, pezzo per pezzo'],'Materiale e placcatura, pietre, misure, peso, prezzo, varianti, disponibilità, storia del pezzo, cura.'],
- ['c8','one','I nomi dei pezzi',['Ho un nome per ogni pezzo','Solo per alcuni','Proponeteli voi, io approvo']],
- ['c9','one','Le descrizioni dei pezzi',['Le scrivo io','Vi do qualche nota e le scrivete voi','Scrivetele voi, io approvo']],
- ['c10','text','Quali 6–8 pezzi metteresti in vetrina nella prima pagina del sito?',0,'I più venduti, o quelli che ti rappresentano di più.'],
- ['c11','one','I prezzi online sono uguali a quelli del negozio?',['Sì','No, li vorrei diversi','Ne parliamo']]
+{id:"pezzi",t:"I pezzi da mettere online",i:"Una scheda per ogni pezzo: meno di 50 per cominciare, dalle collezioni che vendi di più. Bastano anche solo tipo, nome, prezzo e foto: il resto, se manca, lo completiamo noi. I testi in inglese li scriviamo noi partendo dalle tue parole, anche in italiano.",pz:1,q:[]},
+{id:"tempi",t:"Tempi e varianti",i:"Due cose che decidono come costruiamo le schede dei pezzi.",q:[
+ ["t1","one","Quanti giorni scriviamo sul sito per un pezzo fatto su ordinazione?",["10–14 giorni","Circa 3 settimane","Altro"],"Avevi scritto «min 10+14 giorni». Se un pezzo ha tempi diversi, lo scrivi nella sua scheda."],
+ ["t2","one","Lo stesso modello con cristalli di forma o dimensione diversa (per esempio Marquis grande o piccolo) è…",["Un pezzo diverso, con un suo codice","Una scelta dentro lo stesso pezzo"],"Ci dice se fare una scheda per ogni forma, oppure una scheda sola con la forma da scegliere."],
+ ["t3","one","Vuoi offrire una placcatura più veloce, a pagamento, per chi ha fretta?",["Sì","No","Ne parliamo"],"Se sì, scrivi sotto quanto costa in più e quanti giorni fa risparmiare."],
+ ["t4","one","Chi compra più pezzi dello stesso set ha uno sconto?",["Sì","No"],"Se sì, scrivi sotto di quanto."]
 ]},
-{id:'varianti',t:'Disponibilità e varianti',i:'È la parte più importante per far funzionare lo shop: decide cosa può scegliere il cliente e cosa succede quando un pezzo finisce.',q:[
- ['v1','many','Come lavori di solito?',['Tengo pezzi pronti, anche più di uno','Quando un pezzo finisce lo rifaccio','Faccio su ordinazione','Faccio pezzi unici che non rifaccio']],
- ['v2','text','Quando un pezzo finisce, quanto ci vuole a rifarlo?'],
- ['v3','text','Per un pezzo su ordinazione, quanti giorni servono di solito prima di spedirlo?'],
- ['v4','many','Cosa può scegliere il cliente su un pezzo?',['Finitura del metallo (oro giallo, bianco, rosa)','Colore delle pietre','Misura','Chiusura degli orecchini','Altro']],
- ['v5','text','Fammi un esempio: un pezzo e le sue varianti.',0,'Per esempio: orecchino Tal dei tali, in oro giallo o rosa, con pietre verdi, rosse o blu.'],
- ['v6','one','Il prezzo cambia tra una variante e l\'altra?',['No, mai','Sì, a volte','Ne parliamo']],
- ['v7','one','Le varianti sono tutte pronte in negozio?',['Sì','Alcune si fanno su richiesta','Quasi tutte su richiesta']],
- ['v8','one','Gli anelli sono…',['Regolabili','Su misura','Ci sono entrambi']],
- ['v9','many','Gli orecchini…',['Si vendono solo in coppia','Si possono comprare anche singoli','Ci sono a perno','Ci sono a clip, senza buco']],
- ['v10','one','Hai set coordinati, per esempio collana e orecchini?',['Sì, si vendono insieme','Sì, ma anche separati','No']],
- ['v11','one','I pezzi delle collezioni passate sono ancora in vendita?',['Sì, tutti','Solo alcuni','No']],
- ['v12','text','Quando vendi un pezzo in negozio, chi lo toglie dallo shop online, e quanto in fretta?',0,'Serve soprattutto per i pezzi unici, per non venderli due volte.']
+{id:"sped2",t:"Spedizioni",i:"Le ultime cose: i costi per i clienti te li proponiamo noi.",q:[
+ ["s1","text","Misure della quarta scatola, e peso di un pacco pronto più o meno",0,"Le altre tre ce le hai già date: 5×5×2,5, 7×7×2,5 e 9×9×2,5 cm."],
+ ["s2","one","Assicuri le spedizioni?",["Sì, sempre","Sì, sopra un certo valore","No"],"Se sopra un certo valore, scrivi sotto quale."],
+ ["s3","one","Fuori dall'Unione Europea, dazi e tasse del paese di arrivo…",["Li paga il cliente all'arrivo","Li includo nel prezzo","Ne parliamo"]],
+ ["s4","one","I clienti possono ritirare in negozio gli ordini fatti online?",["Sì, gratis","No"]],
+ ["s5","one","Spedizione gratis sopra una certa cifra?",["Sì","No","Decidete voi"],"Se sì, scrivi sotto da quale cifra, per Italia, Europa e resto del mondo."]
 ]},
-{id:'su-misura',t:'Personalizzazioni e regali',i:'Le personalizzazioni avranno una pagina dedicata, e se un pezzo si può modificare lo diremo anche nella sua scheda. I pezzi disegnati da zero restano su richiesta, via messaggio, come oggi.',d:[['Cartella Campioni colori pietre',D.camp]],q:[
- ['p1','text','Quali pezzi si possono personalizzare, e cosa si può cambiare?',0,'Per esempio sostituire una pietra, cambiarne il colore, la finitura o la lunghezza.'],
- ['p2','text','Quali colori di pietre hai? Scrivi i nomi e metti una foto dei campioni nella cartella.',0,'Sul sito diventano pallini colorati da scegliere.'],
- ['p3','text','La personalizzazione costa di più? Quanto?'],
- ['p4','text','Quanto tempo serve per un pezzo personalizzato? E per uno disegnato da zero?'],
- ['p5','text','Come funziona oggi una richiesta speciale, anche dall\'estero?',0,'Preventivo, acconto, approvazione del disegno, pagamento, spedizione.'],
- ['p6','text','Chi risponde alle richieste, e in quanto tempo di solito?'],
- ['p7','many','Cosa offri per i regali?',['Confezione regalo gratuita','Confezione regalo a pagamento','Biglietto scritto a mano','Buoni regalo','Niente di questo']],
- ['p8','text','Se vuoi i buoni regalo: di quali importi?']
+{id:"resi2",t:"Resi, garanzia e riparazioni",i:"Qui decidi tu. Le condizioni di vendita le scriviamo noi partendo dalle tue risposte.",n:"Cosa dice la legge: chi compra online ha almeno 14 giorni per ripensarci. I pezzi fatti su misura o personalizzati si possono escludere dal reso. Gli orecchini si possono escludere per igiene solo se arrivano in una confezione sigillata che il cliente apre. La garanzia legale di due anni vale sempre.",q:[
+ ["r1","one","Quanti giorni dai per restituire un pezzo?",["14 giorni","30 giorni","Altro"]],
+ ["r2","one","Chi paga la spedizione del reso?",["Il cliente","Io","Dipende"]],
+ ["r3","one","Un pezzo con il colore scelto su richiesta si può restituire?",["Sì","No","Solo cambio"]],
+ ["r4","one","Gli orecchini si possono restituire?",["Sì","No, li consegno in confezione sigillata","Ne parliamo"]],
+ ["r5","one","Rimborso o cambio?",["Rimborso","Solo cambio o buono","Sceglie il cliente"]],
+ ["r6","one","I pezzi in saldo seguono le stesse regole?",["Sì","No, niente reso sui saldi"]],
+ ["r7","text","Rifai la placcatura dopo qualche anno? Gratis o a pagamento, ed entro quanto tempo?"]
 ]},
-{id:'matrimoni',t:'Matrimoni',i:'Spose, damigelle e invitate avranno una sezione tutta loro.',d:[['Cartella Matrimoni',D.mat]],q:[
- ['m1','many','Per i matrimoni cosa fai?',['Pezzi per la sposa','Pezzi per damigelle e testimoni','Pezzi per le invitate','Pezzi su misura coordinati']],
- ['m2','text','Come funziona per una sposa? Appuntamento, prove, con quanto anticipo deve venire?'],
- ['m3','one','Hai foto di spose con i tuoi pezzi, con il loro permesso di pubblicarle?',['Sì, le metto nella cartella','Ho le foto ma devo chiedere il permesso','No']],
- ['m4','text','Hai messaggi o recensioni di spose da mostrare, con il loro nome o le iniziali?']
+{id:"sicur2",t:"Sicurezza dei bijoux",i:"Per vendere bijoux in Europa servono due cose: sul sito, chi produce i pezzi e come curarli; a te, i documenti dei fornitori su nichel, piombo e cadmio. I documenti non vanno pubblicati: li tieni tu per eventuali controlli.",q:[
+ ["k1","one","Sul sito il produttore dei pezzi è Flamor S.r.l.?",["Sì","No: scrivo sotto chi è"],"Producete voi in laboratorio; la placcatura è fatta fuori."],
+ ["k2","one","Hai le dichiarazioni o i test dei fornitori di metallo e placcatura su nichel, piombo e cadmio?",["Sì, li carico qui sotto","Li chiedo ai fornitori","Non so cosa siano: ne parliamo"]],
+ ["k2f","files","Carica qui i documenti dei fornitori",0,"Restano privati, nella cartella Documenti.","documenti"],
+ ["k3","text","Hai pezzi senza nichel, con un documento che lo dimostri?"],
+ ["k4","text","Come si curano i pezzi, e cosa li rovina?",0,"Per esempio profumo, acqua, come conservarli. Cosa può rovinare la cataforesi?"]
 ]},
-{id:'storia',t:'La tua storia e il laboratorio',i:'Rispondi come se lo raccontassi a una cliente in negozio. I testi li scriviamo noi partendo dalle tue parole, e li approvi tu.',q:[
- ['h1','text','Come è nata Monnaluna nel 2009? Cosa facevi prima?'],
- ['h2','text','Da dove vengono le idee per i tuoi pezzi?'],
- ['h3','text','Come nasce un pezzo, dal disegno alla vetrina? Quali passaggi fai tu e quali gli artigiani?'],
- ['h4','text','Chi sono gli artigiani con cui lavori? Possiamo nominarli?'],
- ['h5','text','Perché ottone placcato e cristalli? Cosa garantisce la qualità dei tuoi pezzi?'],
- ['h6','text','Cosa rende un pezzo riconoscibile come Monnaluna?'],
- ['h7','text','Un pezzo o una cliente a cui sei particolarmente legata, e perché.'],
- ['h8','text','Cosa ti dicono più spesso i clienti in negozio?'],
- ['h9','text','Tre parole per descrivere Monnaluna. E parole che non vuoi associate al marchio.'],
- ['h10','one','Roberto se la sente di comparire nelle foto e nel racconto della bottega?',['Sì','Solo nelle foto al lavoro','Preferisce di no','Glielo chiedo']],
- ['h11','text','Che ruolo ha Roberto in Monnaluna?'],
- ['h12','one','Come chiamiamo i tuoi pezzi sul sito?',['Bijoux fatti a mano a Firenze','Gioielli artigianali fiorentini','Accessori fatti a mano','Va bene il vostro consiglio'],'Il nostro consiglio: «bijoux» nei titoli, «gioielli artigianali» nei testi (aiuta a farti trovare su Google), e sempre il materiale in ogni scheda.'],
- ['h13','text','Articoli, premi o collaborazioni di cui vai fiera?',0,'Anche dopo, con calma.'],
- ['h14','one','Chi rilegge i testi in inglese?',['Io o qualcuno del negozio','Nessuno: mi fido','Ne parliamo']]
+{id:"appunt",t:"Videochiamate e appuntamenti",i:"Le videochiamate con te saranno in evidenza su tutto il sito. Per farle prenotare ci serve sapere quando le fai.",q:[
+ ["a1","text","In quali giorni e fasce orarie fai videochiamate e appuntamenti?",0,"Per esempio: da martedì a venerdì, 10–11 e 18–19."],
+ ["a2","one","Quanto dura di solito una videochiamata?",["15 minuti","30 minuti","45 minuti","1 ora"]],
+ ["a3","many","Con cosa fai le videochiamate?",["WhatsApp","FaceTime","Zoom","Google Meet"]],
+ ["a4","text","Numero di telefono ed email da mettere sul sito per le richieste"],
+ ["a5","text","Spose: con quanto anticipo devono prenotare? Fai prove?"]
 ]},
-{id:'foto',t:'Foto e video',i:'Usiamo le foto che hai già: le adattiamo noi per le schede. Mettile nelle cartelle Drive, in originale e non passate da WhatsApp, che le rimpicciolisce.',d:[['Foto prodotti',D.prod],['Foto indossate',D.ind],['Laboratorio e negozio',D.lab]],q:[
- ['f1','many','Che foto dei prodotti hai già?',['Su sfondo neutro','Indossate da modelle','Dettagli da vicino','Ambientate','Poche o nessuna']],
- ['f2','text','Le foto con le modelle: chi le ha scattate? Possiamo usarle sul sito e adattarle?',0,'Ci serve il permesso di chi ha fatto le foto e di chi indossa i pezzi.'],
- ['f3','one','Per le varianti senza foto, possiamo crearle con l\'intelligenza artificiale partendo dalla foto originale, fedeli al pezzo? Te le facciamo vedere prima di pubblicarle.',['Sì','Solo per alcune','No','Ne parliamo']],
- ['f4','many','Foto e video del laboratorio e del negozio: cosa hai?',['Mani al lavoro e fasi della lavorazione','Ritratti tuoi','Vetrina e interno del negozio','Video brevi','Poco o niente']],
- ['f5','one','Hai gli originali di foto e video di Instagram, soprattutto delle storie «Production»?',['Sì, sul telefono o sul computer','Solo alcuni','No']],
- ['f6','text','Ci sono foto che non vuoi assolutamente vedere sul sito?']
+{id:"rivend",t:"Rivenditori",i:"L'area riservata ai rivenditori la facciamo dopo il lancio del sito. Intanto ci servono le regole.",q:[
+ ["w1","one","Come calcoli il prezzo wholesale?",["Uno sconto fisso sul prezzo al pubblico","Pezzo per pezzo"],"Se è uno sconto fisso, scrivi sotto la percentuale."],
+ ["w2","one","C'è un ordine minimo?",["Un importo minimo","Un numero minimo di pezzi","Nessun minimo"],"Scrivi sotto quanto."],
+ ["w3","many","Come pagano i rivenditori?",["Bonifico anticipato","Carta","A 30 giorni","Altro"],"Se i nuovi rivenditori hanno condizioni diverse da quelli storici, scrivilo sotto."],
+ ["w4","one","Chi organizza la spedizione ai rivenditori?",["Il rivenditore, con il suo corriere","Io, e addebito il costo","Dipende"]],
+ ["w5","one","Fai prezzi diversi a qualche rivenditore?",["Sì","No"]],
+ ["w6","one","Dai l'esclusiva di zona a qualcuno?",["Sì","No"],"Per esempio un solo rivenditore per città."],
+ ["w7","text","Quanti rivenditori hai oggi, e in quali paesi?"],
+ ["w8","one","I rivenditori vedono tutti i pezzi o solo alcuni?",["Tutti","Solo alcuni"]],
+ ["w9","one","I rivenditori possono ordinare anche i pezzi su ordinazione, o solo quelli pronti?",["Tutti e due","Solo i pezzi pronti"]],
+ ["w10","one","Ci sono pezzi pronti da tenere solo per il negozio?",["Sì","No"],"I pezzi pronti sono gli stessi per negozio, sito e rivenditori: chi compra prima li prende."],
+ ["w11","one","Chiedi un acconto per le produzioni grandi?",["Sì","No"],"Se sì, scrivi sotto quanto."],
+ ["w12","files","Il listino wholesale",0,0,"catalogo"]
 ]},
-{id:'spedizioni',t:'Spedizioni',i:'Da queste risposte ti proponiamo noi i costi di spedizione per i clienti, e tu li approvi.',q:[
- ['s1','text','Con quale corriere spedisci oggi? Hai un contratto?'],
- ['s2','text','Quanto paghi in media una spedizione in Italia, in Europa e fuori Europa?'],
- ['s3','many','Dove vuoi vendere online?',['Italia','Unione Europea','Regno Unito e Svizzera','Stati Uniti e Canada','Asia','Resto del mondo']],
- ['s4','text','In quanti giorni prepari un ordine con pezzi pronti?'],
- ['s5','text','Come impacchetti? Scatola o busta, misure e peso più o meno.'],
- ['s6','text','Assicuri le spedizioni? Da quale valore in su?'],
- ['s7','text','Spedisci già fuori dall\'Unione Europea? Come gestisci dazi e tasse: li paga il cliente all\'arrivo?'],
- ['s8','one','I clienti possono ritirare in negozio gli ordini fatti online?',['Sì, gratis','No','Ne parliamo']]
+{id:"mater",t:"Foto e documenti",i:"Caricali qui, oppure trascinali direttamente nella cartella Drive indicata sotto ogni voce: vanno bene tutti e due i modi. Foto originali, non passate da WhatsApp che le rimpicciolisce. Per i video e i file sopra i 25 MB usa la cartella Drive.",q:[
+ ["m1","files","Il catalogo PDF con i prezzi wholesale e retail, e il listino dei prezzi al pubblico",0,0,"catalogo"],
+ ["m2","files","Le foto dei campioni dei colori dei cristalli",0,0,"campioni"],
+ ["m2t","text","I nomi dei colori, come li usi tu",0,"Avevi scritto: emerald, peridot, crystal, sapphire, Montana blue, violet, light rose, rose, siam, red velvet, jet. Correggi o aggiungi."],
+ ["m3","files","Le foto del servizio sposa del 3 giugno",0,"Anche tante: scegliamo noi le migliori.","matrimoni"],
+ ["m4","files","Le foto dei pezzi indossati dalle modelle",0,0,"indossate"],
+ ["m5","files","Foto e video del laboratorio, del negozio e delle storie «Production»",0,0,"lab"],
+ ["m6","files","Gli articoli di Forbes, La Nazione e The Florentine",0,"Se li hai come link, scrivili qui sotto.","documenti"],
+ ["m6t","text","Link agli articoli"],
+ ["m7","files","Il file con i contatti della newsletter",0,0,"documenti"]
 ]},
-{id:'resi',t:'Resi, garanzia e riparazioni',i:'Qui decidi tu. Le condizioni di vendita le scriviamo noi partendo dalle tue risposte.',n:'Cosa dice la legge: chi compra online ha almeno 14 giorni per ripensarci. I pezzi personalizzati o fatti su misura si possono escludere dal reso. Gli orecchini si possono escludere per igiene solo se arrivano in una confezione sigillata che il cliente apre. La garanzia legale di due anni vale sempre.',q:[
- ['r1','one','Quanti giorni dai per restituire un pezzo?',['14 giorni','30 giorni','Altro']],
- ['r2','one','Chi paga la spedizione del reso?',['Il cliente','Io','Dipende']],
- ['r3','one','I pezzi personalizzati o su misura si possono restituire?',['Sì','No']],
- ['r4','one','Gli orecchini si possono restituire?',['Sì','No, li consegno in confezione sigillata','Ne parliamo']],
- ['r5','one','Rimborso o cambio?',['Rimborso','Solo cambio o buono','Sceglie il cliente']],
- ['r6','one','I pezzi in saldo seguono le stesse regole?',['Sì','No, niente reso sui saldi']],
- ['r7','text','Fai riparazioni, per esempio rifare la placcatura dopo qualche anno? Gratis o a pagamento, ed entro quanto tempo?']
-]},
-{id:'sicurezza',t:'Sicurezza dei bijoux',i:'Per vendere bijoux in Europa servono due cose: sul sito, chi produce i pezzi e le eventuali avvertenze; a te, i documenti dei fornitori su nichel, piombo e cadmio. I documenti non vanno pubblicati: li tieni tu, per eventuali controlli.',d:[['Cartella Documenti',D.doc]],q:[
- ['k1','text','Chi risulta produttore dei pezzi: Flamor S.r.l. o un altro laboratorio? Se è un altro, nome e indirizzo.'],
- ['k2','one','Hai le dichiarazioni o i test dei fornitori di metallo e placcatura su nichel, piombo e cadmio?',['Sì, li metto nella cartella Documenti','Li chiedo ai fornitori','Non so cosa siano: ne parliamo']],
- ['k3','text','Hai pezzi senza nichel, con un documento che lo dimostri?'],
- ['k4','text','Come consigli di curare i pezzi? Cosa li rovina?']
-]},
-{id:'negozio',t:'Il negozio e gli appuntamenti',i:'Il sito avrà una pagina «Visita il negozio» e la prenotazione online degli appuntamenti, che poi confermi tu.',q:[
- ['n1','text','Orari di apertura, giorno per giorno'],
- ['n2','text','Chiusure e ferie durante l\'anno'],
- ['n3','text','Lingue parlate in negozio'],
- ['n4','many','Per cosa si può prendere un appuntamento?',['Spose','Pezzi su misura','Consiglio per un regalo','Rivenditori','Altro']],
- ['n5','text','Quanto dura un appuntamento, e in quali giorni e orari li fai?'],
- ['n6','text','A quale email o numero devono arrivare le richieste di appuntamento?'],
- ['n7','text','Come registri oggi una vendita in negozio (cassa, POS, programma)?']
-]},
-{id:'clienti',t:'Newsletter e rivenditori',i:'Una newsletter per chi ti conosce già, e un\'area riservata dove i rivenditori vedono i loro prezzi e ordinano.',d:[['Cartella Documenti',D.doc]],q:[
- ['l1','one','Hai una lista di clienti o di iscritti alla newsletter?',['Sì, su Wix','Sì, in un altro file','No']],
- ['l2','one','Quei clienti hanno accettato di ricevere email da te?',['Sì',NS,'No']],
- ['l3','one','Vuoi offrire uno sconto a chi si iscrive alla newsletter?',['Sì','No','Ne parliamo']],
- ['l4','text','Rivenditori di oggi: nome e città. Vuoi mostrarli sul sito?'],
- ['l5','text','Condizioni per i rivenditori: sconto sul prezzo al pubblico, ordine minimo, come pagano.',0,'Se hai un listino, mettilo nella cartella Documenti.'],
- ['l6','one','I rivenditori vedono tutti i prodotti o solo alcuni?',['Tutti','Solo alcuni','Ne parliamo']],
- ['l7','text','Chi approva un nuovo rivenditore, e che informazioni ti servono da lui?']
-]},
-{id:'fine',t:'Ultime cose',i:'Puoi tornare quando vuoi: le risposte restano salvate. Quello che lasci in bianco lo vediamo insieme a voce.',q:[
- ['e1','text','C\'è qualcosa che vorresti assolutamente sul sito, o che proprio non vuoi?'],
- ['e2','text','Siti di altri negozi che ti piacciono, anche non di bijoux']
+{id:"fine2",t:"Ultime cose",i:"Quello che lasci in bianco lo vediamo insieme a voce.",q:[
+ ["u1","one","Sconto di benvenuto per chi si iscrive alla newsletter?",["Sì","No","Decidete voi"],"Se sì, scrivi sotto quanto."],
+ ["u2","one","Roberto: lo citiamo nella storia, senza foto?",["Sì","No","Glielo chiedo"]],
+ ["u3","one","Chi aggiornerà sul sito i pezzi pronti venduti in negozio?",["Io","Margherita: le serve un accesso","Tutte e due"]],
+ ["u4","one","Il sito parte in inglese e l'italiano arriva subito dopo: va bene?",["Sì","Li vorrei tutti e due subito"]],
+ ["u5","text","Siti di altri negozi che ti piacciono, anche non di bijoux"],
+ ["u6","text","Altro che vuoi dirci"]
 ]}
 ];
 
-const K='monnaluna-risposte-v1';
+const K="monnaluna-risposte-v2";
 const $=s=>document.querySelector(s);
-const main=$('#main'),navEl=$('#nav'),st=$('#st');
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=$("#main"),navEl=$("#nav"),st=$("#st");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let A={};
-try{A=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){A={}}
-const API='https://script.google.com/macros/s/AKfycbw_SfD2WHuvBBuRLevHbQyQjZSGsXAHPeqI1nU7hAZRQIj2wKANDggKhdMvOScahk30/exec',KEY='monnaluna-2026';
-let ready=false,mode='wait',cur=S[0].id;
+try{A=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){A={}}
+A.pezzi=A.pezzi||{};A._del=A._del||[];
+const API="https://script.google.com/macros/s/AKfycbw_SfD2WHuvBBuRLevHbQyQjZSGsXAHPeqI1nU7hAZRQIj2wKANDggKhdMvOScahk30/exec",KEY="monnaluna-2026";
+let ready=false,mode="wait",cur=S[0].id;
+const OPEN=new Set();
 
 const has=v=>Array.isArray(v)?v.length>0:!!(v&&String(v).trim());
-function count(s){const a=A[s.id]||{};let n=0;s.q.forEach(q=>{if(has(a[q[0]])||has(a[q[0]+'_x']))n++});return [n,s.q.length]}
-const TOT=S.reduce((t,s)=>t+s.q.length,0);
+const plist=()=>Object.values(A.pezzi).sort((a,b)=>(a.o||0)-(b.o||0));
+function count(s){if(s.pz){const n=plist().length;return [n?1:0,1]}const a=A[s.id]||{};let n=0;s.q.forEach(q=>{if(has(a[q[0]])||has(a[q[0]+"_x"]))n++});return [n,s.q.length]}
+const TOT=S.reduce((t,s)=>t+(s.pz?1:s.q.length),0);
+function bar(){let n=0;S.forEach(s=>{n+=count(s)[0]});$("#bar").style.width=(n/TOT*100)+"%";const p=plist().length;$("#tot").textContent=p+(p===1?" pezzo":" pezzi")+" · "+n+" risposte su "+TOT}
+function nav(){navEl.innerHTML=S.map((s,i)=>{const [n,t]=count(s);const c=s.pz?plist().length+"":n+"/"+t;return `<a href="#${s.id}" class="${s.id===cur?"on":""} ${n===t?"ok":""}"${s.id===cur?' aria-current="page"':""}><span class="n">${i+1}</span><span>${esc(s.t)}</span><span class="c">${c}</span></a>`}).join("")}
 
-function bar(){let n=0;S.forEach(s=>{n+=count(s)[0]});$('#bar').style.width=(n/TOT*100)+'%';$('#tot').textContent=n+' risposte su '+TOT}
-function nav(){navEl.innerHTML=S.map((s,i)=>{const [n,t]=count(s);return `<a href="#${s.id}" class="${s.id===cur?'on':''} ${n===t?'ok':''}"${s.id===cur?' aria-current="page"':''}><span class="n">${i+1}</span><span>${esc(s.t)}</span><span class="c">${n}/${t}</span></a>`}).join('')}
-
+function dlink(f){const d=DR[f];return d?`<a class="dl" href="${d[1]}" target="_blank" rel="noopener">oppure apri la cartella «${esc(d[0])}» su Drive ↗</a>`:""}
 function card(sid,q){
-  const [id,ty,txt,o,h]=q,nm=sid+'-'+id,hp=h?`<p class="h">${esc(h)}</p>`:'';
-  if(ty==='files')return `<div class="q"><p class="ql" id="${nm}-l">${esc(txt)}</p>${hp}<label class="up">Scegli i file da caricare<input type="file" multiple data-up="${sid}|${id}" aria-labelledby="${nm}-l"></label><ul class="fl" id="${nm}-fl" aria-live="polite"></ul></div>`;
-  if(ty==='text')return `<div class="q"><label class="ql" for="${nm}">${esc(txt)}</label>${hp}<textarea id="${nm}" rows="2" data-s="${sid}" data-q="${id}"></textarea></div>`;
-  const tp=ty==='one'?'radio':'checkbox';
-  const ch=o.map(x=>`<label class="chip"><input type="${tp}" name="${nm}" value="${esc(x)}" data-s="${sid}" data-q="${id}"><span>${esc(x)}</span></label>`).join('');
+  const [id,ty,txt,o,h,f]=q,nm=sid+"-"+id,hp=h?`<p class="h">${esc(h)}</p>`:"";
+  if(ty==="files")return `<div class="q"><p class="ql" id="${nm}-l">${esc(txt)}</p>${hp}<div class="upr"><label class="up">Scegli i file<input type="file" multiple data-up="${sid}|${id}" data-fold="${f}" aria-labelledby="${nm}-l"></label>${dlink(f)}</div><ul class="fl" id="fl-${sid}-${id}" aria-live="polite"></ul></div>`;
+  if(ty==="text")return `<div class="q"><label class="ql" for="${nm}">${esc(txt)}</label>${hp}<textarea id="${nm}" rows="2" data-s="${sid}" data-q="${id}"></textarea></div>`;
+  const tp=ty==="one"?"radio":"checkbox";
+  const ch=o.map(x=>`<label class="chip"><input type="${tp}" name="${nm}" value="${esc(x)}" data-s="${sid}" data-q="${id}"><span>${esc(x)}</span></label>`).join("");
   const alt=`<textarea class="altro" rows="1" aria-label="Risposta a parole tue: ${esc(txt)}" placeholder="Oppure rispondi a parole tue, o aggiungi un commento" data-s="${sid}" data-q="${id}_x"></textarea>`;
   return `<fieldset class="q"><legend class="ql">${esc(txt)}</legend>${hp}<div class="chips">${ch}</div>${alt}</fieldset>`;
 }
+
+/* ---------- pezzi ---------- */
+const num=v=>String(v||"").trim();
+function misText(p){
+  const m=p.m||{},t=TIPI[p.tipo]||[];
+  const r=t.filter(([k])=>num(m[k])).map(([k,l])=>l+" "+num(m[k])+" cm");
+  if(p.chi)r.push(p.chi);
+  return r.join(", ");
+}
+function missing(p){const r=[];if(!p.tipo)r.push("tipo");if(!num(p.prezzo))r.push("prezzo");if(!(p.foto||[]).length)r.push("foto");return r}
+function headTxt(p){
+  const a=[p.tipo,p.cod,p.set&&("set "+p.set)].filter(Boolean).join(" · ");
+  const f=(p.foto||[]).length,mi=missing(p);
+  return {t:p.nome||"Pezzo senza nome",m:(a?a+" · ":"")+f+(f===1?" foto":" foto")+(p.vet?" · in prima pagina":""),miss:mi.length?"Manca: "+mi.join(", "):""};
+}
+function fld(p,f,label,ph,mode){return `<label class="fld"><span>${label}</span><input class="in1" type="text" ${mode?`inputmode="${mode}"`:""} data-p="${p.id}" data-f="${f}" value="${esc(p[f])}" placeholder="${esc(ph||"")}"></label>`}
+function chipsP(p,f,list,radio){const v=p[f];return `<div class="chips">${list.map(x=>`<label class="chip"><input type="${radio?"radio":"checkbox"}" name="${f}-${p.id}" value="${esc(x)}" data-p="${p.id}" data-f="${f}" ${radio?(v===x?"checked":""):((v||[]).includes(x)?"checked":"")}><span>${esc(x)}</span></label>`).join("")}</div>`}
+function misure(p){
+  if(!p.tipo)return `<p class="h">Scegli prima il tipo di pezzo: le misure cambiano.</p>`;
+  const m=p.m||{},ex=EXTRA[p.tipo];
+  return `<p class="h">In centimetri; vanno bene anche i decimali, per esempio 2,5.</p><div class="g2">${TIPI[p.tipo].map(([k,l])=>`<label class="fld"><span>${l} (cm)</span><input class="in1" type="text" inputmode="decimal" data-p="${p.id}" data-m="${k}" value="${esc(m[k])}"></label>`).join("")}</div>`+
+   (ex?`<p class="h" style="margin-top:14px">${ex[0]}</p>${chipsP(p,"chi",ex[1],1)}`:"");
+}
+function pcard(p){
+  const o=OPEN.has(p.id),h=headTxt(p),noName=!num(p.nome);
+  return `<div class="pz${o?" open":""}" id="pz-${p.id}">
+  <div class="pzh"><div><span class="t" id="pt-${p.id}">${esc(h.t)}</span><span class="m" id="pm-${p.id}">${esc(h.m)}</span><span class="m miss" id="pq-${p.id}">${esc(h.miss)}</span></div>
+  <button class="btn2" type="button" data-act="tog" data-id="${p.id}" aria-expanded="${o}" aria-controls="pb-${p.id}">${o?"Chiudi":"Apri"}</button></div>
+  <div class="pzb" id="pb-${p.id}" ${o?"":"hidden"}>
+   <div class="blk"><p class="ql">Tipo di pezzo</p>${chipsP(p,"tipo",Object.keys(TIPI),1)}</div>
+   <div class="blk g2">${fld(p,"nome","<b>Nome del pezzo</b>","es. Helix Ring")}${fld(p,"cod","Codice","es. ANL250_14")}${fld(p,"set","Set o collezione","es. Helix")}</div>
+   <div class="blk g2">${fld(p,"prezzo","<b>Prezzo al pubblico</b> (€, IVA inclusa)","","decimal")}${fld(p,"prezzoW","Prezzo wholesale (€, IVA esclusa)","se vuoi","decimal")}</div>
+   <div class="blk"><p class="ql">Finiture possibili</p>${chipsP(p,"fin",FIN)}</div>
+   <div class="blk"><p class="ql">Colori dei cristalli possibili</p><p class="h">Segna solo quelli che esistono per questo pezzo.</p>${chipsP(p,"col",COL)}
+    <div class="g2">${fld(p,"colx","Altri colori","")}${fld(p,"forma","Forma e dimensione del cristallo","es. Marquis grande")}</div></div>
+   <div class="blk"><p class="ql">Misure</p><div id="mis-${p.id}">${misure(p)}</div><div class="g2">${fld(p,"peso","Peso in grammi (se lo sai)","","decimal")}</div></div>
+   <div class="blk"><p class="ql">Disponibilità</p><div class="g2">${fld(p,"pronti","Pezzi pronti adesso","es. 2","numeric")}${fld(p,"real","Quanti ne puoi realizzare","es. 10 al mese")}${fld(p,"tempo","Tempo per farlo su ordinazione","se diverso dal solito")}</div>
+    <label class="ck"><input type="checkbox" data-p="${p.id}" data-f="vet" ${p.vet?"checked":""}> Mettilo nella prima pagina del sito</label></div>
+   <div class="blk"><label class="ql" for="ps-${p.id}">Storia o ispirazione</label><p class="h">Anche poche parole, anche in italiano.</p><textarea id="ps-${p.id}" rows="2" data-p="${p.id}" data-f="storia">${esc(p.storia)}</textarea></div>
+   <div class="blk"><p class="ql" id="pfl-${p.id}">Foto di questo pezzo</p><p class="h" id="pfh-${p.id}">${noName?"Scrivi prima il nome del pezzo, così le foto finiscono nella sua cartella.":"Tutte le foto che hai, anche delle varianti di colore. Finiscono nella cartella «2 Foto prodotti»."}</p>
+    <div class="upr"><label class="up${noName?" off":""}" id="pup-${p.id}">Scegli le foto<input type="file" multiple accept="image/*" data-pup="${p.id}" aria-labelledby="pfl-${p.id}" ${noName?"disabled":""}></label>${dlink("prodotti")}</div>
+    <ul class="fl" id="pf-${p.id}" aria-live="polite"></ul></div>
+   <div class="blk"><label class="ql" for="pn-${p.id}">Note</label><textarea id="pn-${p.id}" rows="1" data-p="${p.id}" data-f="note">${esc(p.note)}</textarea></div>
+   <div class="acts" id="pa-${p.id}"><button class="btn" type="button" data-act="tog" data-id="${p.id}">Fatto, chiudi la scheda</button><button class="btn2" type="button" data-act="dup" data-id="${p.id}">Duplica</button><button class="btn2 danger" type="button" data-act="del" data-id="${p.id}">Elimina</button></div>
+  </div></div>`;
+}
+function pezziHTML(){
+  const L=plist(),names=L.map(p=>(p.nome||"").toLowerCase());
+  const sug=VETRINA.filter(v=>!names.some(n=>n.includes(v.toLowerCase())));
+  return `<div class="pzbar"><button class="btn" type="button" data-act="add">+ Aggiungi un pezzo</button><span class="h" id="pcount">${L.length} ${L.length===1?"pezzo inserito":"pezzi inseriti"}</span></div>`+
+   (sug.length?`<div class="sugg"><p class="h">I pezzi che hai scelto per la prima pagina: tocca un nome per cominciare da lì.</p><div class="chips">${sug.map(v=>`<button type="button" data-act="addname" data-name="${esc(v)}">+ ${esc(v)}</button>`).join("")}</div></div>`:"")+
+   `<div id="plist">${L.length?L.map(pcard).join(""):`<p class="empty">Nessun pezzo ancora.</p>`}</div>`;
+}
+function newP(extra){const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const p=Object.assign({id,o:Date.now(),t:Date.now(),fin:[],col:[],m:{},foto:[]},extra||{});A.pezzi[id]=p;OPEN.add(id);return p}
+function rerenderPezzi(focusId){if(cur!=="pezzi")return;const box=main.querySelector("#pzwrap");if(box)box.innerHTML=pezziHTML();plist().forEach(p=>pfiles(p.id));if(focusId){const el=document.getElementById("pz-"+focusId);if(el){el.scrollIntoView({block:"start"});const n=el.querySelector('[data-f="nome"]');if(n)n.focus({preventScroll:true})}}}
+function head(p){const h=headTxt(p);const a=document.getElementById("pt-"+p.id),b=document.getElementById("pm-"+p.id),c=document.getElementById("pq-"+p.id);if(a)a.textContent=h.t;if(b)b.textContent=h.m;if(c)c.textContent=h.miss;
+  const noName=!num(p.nome),up=document.getElementById("pup-"+p.id),hh=document.getElementById("pfh-"+p.id);
+  if(up){up.classList.toggle("off",noName);up.querySelector("input").disabled=noName}
+  if(hh)hh.textContent=noName?"Scrivi prima il nome del pezzo, così le foto finiscono nella sua cartella.":"Tutte le foto che hai, anche delle varianti di colore. Finiscono nella cartella «2 Foto prodotti».";}
+function touchP(p){p.t=Date.now();p._mis=misText(p);head(p);local();queue("pezzi");nav();bar()}
+
+/* ---------- pagina ---------- */
 function finale(){
-  return `<ul class="sum">${S.slice(0,-1).map(s=>{const [n,t]=count(s);return `<li><a href="#${s.id}">${esc(s.t)}</a><span>${n} di ${t}</span></li>`}).join('')}</ul>
-  <div class="end"><button class="btn" type="button" data-copy>Copia le risposte</button><span class="h" id="endmsg">Se le risposte sono salvate online Guido le vede già; se no, copiale e mandagliele.</span></div>`;
+  return `<ul class="sum">${S.map(s=>{const [n,t]=count(s);return `<li><a href="#${s.id}">${esc(s.t)}</a><span>${s.pz?plist().length+" pezzi":n+" di "+t}</span></li>`}).join("")}</ul>
+  <div class="end"><button class="btn" type="button" data-copy>Copia le risposte</button><span class="h" id="endmsg">Se le risposte sono salvate online, Guido le vede già. Se no, copiale e mandagliele.</span></div>`;
 }
 function show(){
   const s=S.find(x=>x.id===location.hash.slice(1))||S[0],i=S.indexOf(s);cur=s.id;
   main.innerHTML=`<p class="kick">Sezione ${i+1} di ${S.length}</p><h2>${esc(s.t)}</h2><p class="intro">${esc(s.i)}</p>`+
-   (s.d?`<div class="links">${s.d.map(([l,u])=>`<a class="pill" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>`:'')+
-   (s.n?`<p class="note">${esc(s.n)}</p>`:'')+s.q.map(q=>card(s.id,q)).join('')+(s.id==='fine'?finale():'')+
-   `<div class="pn">${i>0?`<a class="btn2" href="#${S[i-1].id}">← ${esc(S[i-1].t)}</a>`:'<span></span>'}${i<S.length-1?`<a class="btn" href="#${S[i+1].id}">${esc(S[i+1].t)} →</a>`:''}</div>`;
+   (s.n?`<p class="note">${esc(s.n)}</p>`:"")+(s.pz?`<div id="pzwrap">${pezziHTML()}</div>`:s.q.map(q=>card(s.id,q)).join(""))+(s.id==="fine2"?finale():"")+
+   `<div class="pn">${i>0?`<a class="btn2" href="#${S[i-1].id}">← ${esc(S[i-1].t)}</a>`:"<span></span>"}${i<S.length-1?`<a class="btn" href="#${S[i+1].id}">${esc(S[i+1].t)} →</a>`:""}</div>`;
   fill();nav();bar();
-  if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:'start'});
+  if(s.pz)plist().forEach(p=>pfiles(p.id));
+  if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:"start"});
 }
-function grow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
+function grow(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"}
 function fill(){
+  if(cur==="pezzi"){main.querySelectorAll("textarea").forEach(grow);return}
   const a=A[cur]||{};
-  main.querySelectorAll('[data-q]').forEach(el=>{
+  main.querySelectorAll("[data-q]").forEach(el=>{
     if(el===document.activeElement)return;
     const v=a[el.dataset.q];
-    if(el.type==='radio')el.checked=v===el.value;
-    else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);
-    else{el.value=v||'';if(el.tagName==='TEXTAREA')grow(el)}
+    if(el.type==="radio")el.checked=v===el.value;
+    else if(el.type==="checkbox")el.checked=Array.isArray(v)&&v.includes(el.value);
+    else{el.value=v||"";if(el.tagName==="TEXTAREA")grow(el)}
   });
-  main.querySelectorAll('[data-up]').forEach(inp=>{const [s,q]=inp.dataset.up.split('|');files(s,q)});
+  main.querySelectorAll("[data-up]").forEach(inp=>{const [s,q]=inp.dataset.up.split("|");files(s,q)});
 }
-const P={},MAX=25*1024*1024;
-function files(s,q){
-  const ul=document.getElementById(s+'-'+q+'-fl');if(!ul)return;
-  const a=(A[s]&&Array.isArray(A[s][q]))?A[s][q]:[];
-  const all=a.map(n=>({n,st:'ok'})).concat(P[s+'|'+q]||[]);
-  ul.innerHTML=all.map(o=>`<li class="${o.st}">${o.st==='ok'?'Caricato':o.st==='err'?'Non caricato':'Caricamento in corso'}: ${esc(o.n)}${o.msg?' – '+esc(o.msg):''}</li>`).join('');
-}
-function local(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
-function status(t,w){st.textContent=t;st.classList.toggle('warn',!!w)}
-const LOC='Le risposte restano su questo dispositivo: alla fine premi «Copia le risposte» e mandale a Guido.';
-function setMode(m){mode=m;if(m==='cloud')status('Salvate online: Guido le vede man mano');else if(m==='local')status(LOC,true)}
 
+/* ---------- caricamenti ---------- */
+const P={},MAX=25*1024*1024,UQ=[];let URun=0;
+function li(o){return `<li class="${o.st}">${o.st==="ok"?"Caricato":o.st==="err"?"Non caricato":"Caricamento in corso"}: ${esc(o.n)}${o.msg?" – "+esc(o.msg):""}</li>`}
+function files(s,q){
+  const ul=document.getElementById("fl-"+s+"-"+q);if(!ul)return;
+  const a=(A[s]&&Array.isArray(A[s][q]))?A[s][q]:[];
+  ul.innerHTML=a.map(n=>({n,st:"ok"})).concat(P[s+"|"+q]||[]).map(li).join("");
+}
+function pfiles(id){
+  const ul=document.getElementById("pf-"+id),p=A.pezzi[id];if(!ul||!p)return;
+  ul.innerHTML=(p.foto||[]).map(n=>({n,st:"ok"})).concat(P["p|"+id]||[]).map(li).join("");
+}
+function enqueue(j){UQ.push(j);pump()}
+function pump(){while(URun<2&&UQ.length){const j=UQ.shift();URun++;doUp(j).finally(()=>{URun--;pump()})}}
+async function doUp(j){
+  const f=j.f,it=j.it,fold=DR[j.folder]?DR[j.folder][0]:"Drive";
+  if(!ready){it.st="err";it.msg="serve la connessione: mettilo nella cartella «"+fold+"»";j.render();return}
+  if(f.size>MAX){it.st="err";it.msg="troppo grande (massimo 25 MB): mettilo nella cartella «"+fold+"»";j.render();return}
+  try{
+    const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=rej;r.readAsDataURL(f)});
+    const name=fold+" - "+(j.sub?j.sub+" - ":"")+f.name;
+    const r=await fetch(API,{method:"POST",body:JSON.stringify({key:KEY,type:"file",name,orig:f.name,mime:f.type||"application/octet-stream",data,folder:j.folder,sub:j.sub||""})});
+    const o=await r.json();if(!o.ok)throw new Error("no");
+    j.done(o);
+  }catch(err){it.st="err";it.msg="riprova, oppure mettilo nella cartella «"+fold+"»"}
+  j.render();
+}
+main.addEventListener("change",e=>{
+  const inp=e.target;if(!inp.dataset)return;
+  if(inp.dataset.up){
+    const k=inp.dataset.up,[s,q]=k.split("|"),fs=[...inp.files];inp.value="";
+    fs.forEach(f=>{const it={n:f.name,st:"wait"};(P[k]=P[k]||[]).push(it);
+      enqueue({f,it,folder:inp.dataset.fold,sub:"",render:()=>files(s,q),done:()=>{P[k]=P[k].filter(x=>x!==it);A[s]=A[s]||{};A[s][q]=(Array.isArray(A[s][q])?A[s][q]:[]).concat(f.name);local();queue(s);nav();bar()}})});
+    files(s,q);return;
+  }
+  if(inp.dataset.pup){
+    const id=inp.dataset.pup,k="p|"+id,fs=[...inp.files];inp.value="";const p=A.pezzi[id];if(!p)return;
+    const sub=((p.cod?p.cod+" ":"")+(p.nome||"Pezzo")).trim();
+    fs.forEach(f=>{const it={n:f.name,st:"wait"};(P[k]=P[k]||[]).push(it);
+      enqueue({f,it,folder:"prodotti",sub,render:()=>pfiles(id),done:o=>{P[k]=P[k].filter(x=>x!==it);const q=A.pezzi[id];if(!q)return;q.foto=(q.foto||[]).concat(f.name);if(o&&o.folder)q.cartella=o.folder;touchP(q)}})});
+    pfiles(id);
+  }
+});
+main.addEventListener("input",e=>{
+  const el=e.target;if(!el.dataset)return;
+  if(el.dataset.p){
+    const p=A.pezzi[el.dataset.p];if(!p)return;
+    if(el.dataset.m){p.m=p.m||{};p.m[el.dataset.m]=el.value}
+    else{const f=el.dataset.f;
+      if(f==="vet")p.vet=el.checked;
+      else if(el.type==="checkbox")p[f]=[...main.querySelectorAll('input[data-p="'+p.id+'"][data-f="'+f+'"]')].filter(x=>x.checked).map(x=>x.value);
+      else p[f]=el.value;
+      if(f==="tipo"){p.chi="";const box=document.getElementById("mis-"+p.id);if(box)box.innerHTML=misure(p)}
+    }
+    if(el.tagName==="TEXTAREA")grow(el);
+    touchP(p);return;
+  }
+  const q=el.dataset.q;if(!q)return;
+  const s=el.dataset.s;A[s]=A[s]||{};
+  if(el.type==="checkbox")A[s][q]=[...main.querySelectorAll("input[type=checkbox]")].filter(x=>x.dataset.s===s&&x.dataset.q===q&&x.checked).map(x=>x.value);
+  else A[s][q]=el.value;
+  if(el.tagName==="TEXTAREA")grow(el);
+  local();queue(s);nav();bar();
+});
+main.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const act=b.dataset.act,id=b.dataset.id,p=id&&A.pezzi[id];
+  if(act==="add"){const n=newP();local();queue("pezzi");rerenderPezzi(n.id);nav();bar()}
+  else if(act==="addname"){const n=newP({nome:b.dataset.name,set:b.dataset.name,vet:true});local();queue("pezzi");rerenderPezzi(n.id);nav();bar()}
+  else if(act==="tog"&&p){
+    const o=!OPEN.has(id);if(o)OPEN.add(id);else OPEN.delete(id);
+    const box=document.getElementById("pb-"+id),wr=document.getElementById("pz-"+id);
+    box.hidden=!o;wr.classList.toggle("open",o);
+    wr.querySelector('.pzh [data-act="tog"]').textContent=o?"Chiudi":"Apri";wr.querySelector('.pzh [data-act="tog"]').setAttribute("aria-expanded",o);
+    if(o)box.querySelectorAll("textarea").forEach(grow);else wr.scrollIntoView({block:"nearest"});
+  }
+  else if(act==="dup"&&p){
+    const c=JSON.parse(JSON.stringify(p));delete c.id;delete c.o;delete c.t;delete c.cartella;c.foto=[];c.nome=(p.nome||"")+" (copia)";c.cod="";c.vet=false;c.pronti="";
+    OPEN.delete(id);const n=newP(c);touchP(n);rerenderPezzi(n.id);
+  }
+  else if(act==="del"&&p){
+    document.getElementById("pa-"+id).innerHTML=`<span class="h" style="margin:0;align-self:center">Eliminare «${esc(p.nome||"questo pezzo")}»?</span><button class="btn2 danger" type="button" data-act="delok" data-id="${id}">Sì, elimina</button><button class="btn2" type="button" data-act="delno" data-id="${id}">No</button>`;
+  }
+  else if(act==="delno"&&p){rerenderPezzi()}
+  else if(act==="delok"&&p){delete A.pezzi[id];OPEN.delete(id);if(!A._del.includes(id))A._del.push(id);local();queue("pezzi");rerenderPezzi();nav();bar()}
+});
+
+/* ---------- salvataggio ---------- */
+function local(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
+function status(t,w){st.textContent=t;st.classList.toggle("warn",!!w)}
+const LOC="Le risposte restano su questo dispositivo: alla fine premi «Copia le risposte» e mandale a Guido.";
+function setMode(m){mode=m;if(m==="cloud")status("Salvate online: Guido le vede man mano");else if(m==="local")status(LOC,true)}
 const T={},busy={},again={};
-function queue(s){clearTimeout(T[s]);if(mode==='cloud')status('Salvataggio…');T[s]=setTimeout(()=>push(s),1200)}
+function queue(s){clearTimeout(T[s]);if(mode==="cloud")status("Salvataggio…");T[s]=setTimeout(()=>push(s),1200)}
+function psum(p){
+  const r=[p.tipo,p.nome+(p.cod?" ("+p.cod+")":""),p.set&&"set "+p.set,num(p.prezzo)&&"€ "+num(p.prezzo),num(p.prezzoW)&&"wholesale € "+num(p.prezzoW),
+   (p.fin||[]).length&&"finiture: "+p.fin.join(", "),((p.col||[]).length||num(p.colx))&&"cristalli: "+[...(p.col||[]),num(p.colx)].filter(Boolean).join(", "),num(p.forma)&&"forma: "+p.forma,
+   misText(p)&&"misure: "+misText(p),num(p.peso)&&"peso "+num(p.peso)+" g",num(p.pronti)&&"pronti: "+num(p.pronti),num(p.real)&&"realizzabili: "+num(p.real),num(p.tempo)&&"tempo: "+num(p.tempo),
+   p.vet&&"in prima pagina",num(p.storia)&&"storia: "+num(p.storia),(p.foto||[]).length&&(p.foto.length+" foto")];
+  return r.filter(Boolean).join(" · ");
+}
 function rows(s){
-  const sec=S.find(x=>x.id===s),a=A[s]||{},n=S.indexOf(sec)+1;
-  return sec.q.map(([id,,txt])=>{const v=a[id];return {id:s+'|'+id,s:n+'. '+sec.t,q:txt,c:Array.isArray(v)?v.join(', '):(v||''),x:a[id+'_x']||'',v:v===undefined?'':v}});
+  const sec=S.find(x=>x.id===s),n=S.indexOf(sec)+1,lab=n+". "+sec.t;
+  if(sec.pz){
+    const r=plist().map(p=>{p._mis=misText(p);return {id:"pezzi|"+p.id,s:lab,q:p.nome||"(senza nome)",c:psum(p),x:p.note||"",v:p}});
+    A._del.forEach(id=>r.push({id:"pezzi|"+id,s:lab,q:"(eliminato)",c:"",x:"",v:""}));
+    return r;
+  }
+  const a=A[s]||{};
+  return sec.q.map(([id,,txt])=>{const v=a[id];return {id:s+"|"+id,s:lab,q:txt,c:Array.isArray(v)?v.join(", "):(v||""),x:a[id+"_x"]||"",v:v===undefined?"":v}});
 }
 async function push(s){
   if(!ready)return;
   if(busy[s]){again[s]=true;return}
   busy[s]=true;
   try{
-    const r=await fetch(API,{method:'POST',body:JSON.stringify({key:KEY,sid:s,rows:rows(s)})});
-    const j=await r.json();
-    if(!j.ok)throw new Error('no');
-    status('Salvate online: Guido le vede man mano');
-  }catch(e){status('Non riesco a salvare online in questo momento. '+LOC,true)}
+    const r=await fetch(API,{method:"POST",body:JSON.stringify({key:KEY,sid:s,rows:rows(s)})});
+    const j=await r.json();if(!j.ok)throw new Error("no");
+    status("Salvate online: Guido le vede man mano");
+  }catch(e){status("Non riesco a salvare online in questo momento. "+LOC,true)}
   busy[s]=false;
   if(again[s]){again[s]=false;push(s)}
 }
 
-main.addEventListener('change',async e=>{
-  const inp=e.target;if(!inp.dataset||!inp.dataset.up)return;
-  const k=inp.dataset.up,[s,q]=k.split('|'),fs=[...inp.files];inp.value='';
-  for(const f of fs){
-    const it={n:f.name,st:'wait'};(P[k]=P[k]||[]).push(it);files(s,q);
-    if(!ready){it.st='err';it.msg='serve la connessione: mettilo nella cartella Catalogo';files(s,q);continue}
-    if(f.size>MAX){it.st='err';it.msg='troppo grande (massimo 25 MB): mettilo nella cartella Catalogo';files(s,q);continue}
-    try{
-      const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f)});
-      const r=await fetch(API,{method:'POST',body:JSON.stringify({key:KEY,type:'file',name:f.name,mime:f.type||'application/octet-stream',data})});
-      const j=await r.json();if(!j.ok)throw new Error('no');
-      P[k]=P[k].filter(x=>x!==it);A[s]=A[s]||{};A[s][q]=(Array.isArray(A[s][q])?A[s][q]:[]).concat(f.name);
-      local();queue(s);nav();bar();
-    }catch(err){it.st='err';it.msg='riprova, oppure mettilo nella cartella Catalogo'}
-    files(s,q);
-  }
-});
-main.addEventListener('input',e=>{
-  const el=e.target,q=el.dataset&&el.dataset.q;if(!q)return;
-  const s=el.dataset.s;A[s]=A[s]||{};
-  if(el.type==='checkbox')A[s][q]=[...main.querySelectorAll('input[type=checkbox]')].filter(x=>x.dataset.s===s&&x.dataset.q===q&&x.checked).map(x=>x.value);
-  else A[s][q]=el.value;
-  if(el.tagName==='TEXTAREA')grow(el);
-  local();queue(s);nav();bar();
-});
-
 function testo(){
-  return 'MONNALUNA – RISPOSTE PER IL NUOVO SITO\n\n'+S.map(s=>{
+  const L=plist();
+  const pz=L.length?"== I pezzi ==\n"+L.map(p=>"- "+psum(p)+(p.note?"\n  Note: "+p.note:"")).join("\n"):"";
+  return "MONNALUNA – SECONDA PARTE\n\n"+[pz].concat(S.filter(s=>!s.pz).map(s=>{
     const a=A[s.id]||{};
-    const r=s.q.map(([id,,txt])=>{let v=a[id];if(Array.isArray(v))v=v.join(', ');const x=a[id+'_x'];if(x&&String(x).trim())v=(v?v+' – ':'')+x;return has(v)?txt+'\n→ '+String(v).trim():''}).filter(Boolean);
-    return r.length?'== '+s.t+' ==\n'+r.join('\n\n'):'';
-  }).filter(Boolean).join('\n\n');
+    const r=s.q.map(([id,,txt])=>{let v=a[id];if(Array.isArray(v))v=v.join(", ");const x=a[id+"_x"];if(x&&String(x).trim())v=(v?v+" – ":"")+x;return has(v)?txt+"\n→ "+String(v).trim():""}).filter(Boolean);
+    return r.length?"== "+s.t+" ==\n"+r.join("\n\n"):"";
+  })).filter(Boolean).join("\n\n");
 }
-function openBox(t){const ta=$('#boxta');ta.value=t;$('#box').hidden=false;ta.focus();ta.select()}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-copy]');if(!b)return;
+function openBox(t){const ta=$("#boxta");ta.value=t;$("#box").hidden=false;ta.focus();ta.select()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
   const t=testo(),old=b.textContent;
-  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiate!';setTimeout(()=>{b.textContent=old},2000)},()=>openBox(t))}catch(err){openBox(t)}
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiate!";setTimeout(()=>{b.textContent=old},2000)},()=>openBox(t))}catch(err){openBox(t)}
 });
-$('#boxx').addEventListener('click',()=>{$('#box').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#box').hidden=true});
-window.addEventListener('hashchange',show);
+$("#boxx").addEventListener("click",()=>{$("#box").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#box").hidden=true});
+window.addEventListener("hashchange",show);
 show();
 
 (async()=>{
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
   try{
-    const r=await fetch(API+'?key='+encodeURIComponent(KEY),{signal:ctl.signal});
+    const r=await fetch(API+"?key="+encodeURIComponent(KEY),{signal:ctl.signal});
     const j=await r.json();clearTimeout(tm);
-    if(!j.ok)throw new Error('no');
-    const rem={};
+    if(!j.ok)throw new Error("no");
+    const ids=new Set(S.map(s=>s.id)),rem={},rp={},rdel=new Set();
     Object.entries(j.a||{}).forEach(([k,o])=>{
-      const [s,q]=k.split('|');if(!s||!q)return;
-      const hv=o.v!==''&&o.v!==null&&!(Array.isArray(o.v)&&!o.v.length),hx=o.x&&String(o.x).trim();
+      const [s,q]=k.split("|");if(!s||!q||!ids.has(s))return;
+      if(s==="pezzi"){if(o.v&&typeof o.v==="object")rp[q]=o.v;else rdel.add(q);return}
+      const hv=o.v!==""&&o.v!==null&&!(Array.isArray(o.v)&&!o.v.length),hx=o.x&&String(o.x).trim();
       if(!hv&&!hx)return;
-      rem[s]=rem[s]||{};if(hv)rem[s][q]=o.v;if(hx)rem[s][q+'_x']=String(o.x);
+      rem[s]=rem[s]||{};if(hv)rem[s][q]=o.v;if(hx)rem[s][q+"_x"]=String(o.x);
     });
     Object.keys(rem).forEach(k=>{A[k]=Object.assign({},A[k]||{},rem[k])});
-    local();ready=true;setMode('cloud');
-    Object.keys(A).forEach(k=>{if(!rem[k]&&Object.keys(A[k]||{}).length)push(k)});
-    fill();nav();bar();
-  }catch(e){clearTimeout(tm);setMode('local')}
+    let pushP=false;
+    rdel.forEach(id=>{if(A.pezzi[id]&&!rp[id])delete A.pezzi[id];if(!A._del.includes(id))A._del.push(id)});
+    Object.entries(rp).forEach(([id,p])=>{const l=A.pezzi[id];if(!l||(p.t||0)>=(l.t||0))A.pezzi[id]=p;else pushP=true});
+    Object.keys(A.pezzi).forEach(id=>{if(!rp[id])pushP=true});
+    local();ready=true;setMode("cloud");
+    S.forEach(s=>{if(!s.pz&&!rem[s.id]&&Object.keys(A[s.id]||{}).length)push(s.id)});
+    if(pushP)push("pezzi");
+    if(cur==="pezzi")rerenderPezzi();else fill();
+    nav();bar();
+  }catch(e){clearTimeout(tm);setMode("local")}
 })();
 }
 </script>
