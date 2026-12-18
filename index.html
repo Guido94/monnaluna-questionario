@@ -111,6 +111,9 @@ textarea{resize:vertical;min-height:56px;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
 .danger{color:var(--err);border-color:var(--err)}
 .empty{color:var(--mut);margin-top:18px}
+.lr{display:flex;gap:8px;align-items:center;margin-top:8px}.lr .in1{margin:0;flex:1}
+.x{min-width:48px;padding:0}
+.sg button{min-height:40px;padding:6px 14px;border-radius:20px;border:1px dashed var(--ln);background:var(--bg);cursor:pointer}
 </style>
 <div class="wrap">
   <nav id="nav" aria-label="Sezioni"></nav>
@@ -137,6 +140,8 @@ const DR={
   documenti:["7 Documenti","https://drive.google.com/drive/folders/13BLbc17E5qt3rF-ehNmF7OAuCZsuCyRr"]
 };
 const FIN=["Oro giallo","Oro bianco","Oro rosa"];
+const LISTS={fin:["finitura","es. Oro giallo"],colx:["colore","es. Aquamarine"]};
+const clean=a=>(Array.isArray(a)?a:(a?[a]:[])).map(x=>String(x||"").trim()).filter(Boolean);
 const COL=["Emerald","Peridot","Crystal","Sapphire","Montana blue","Violet","Light rose","Rose","Siam","Red velvet","Jet"];
 const TIPI={
   "Anello":[["w","Larghezza"],["h","Altezza"]],
@@ -154,7 +159,7 @@ const S=[
 {id:"pezzi",t:"I pezzi da mettere online",i:"Una scheda per ogni pezzo: meno di 50 per cominciare, dalle collezioni che vendi di più. Bastano anche solo tipo, nome, prezzo e foto: il resto, se manca, lo completiamo noi. I testi in inglese li scriviamo noi partendo dalle tue parole, anche in italiano.",pz:1,q:[]},
 {id:"tempi",t:"Tempi e varianti",i:"Due cose che decidono come costruiamo le schede dei pezzi.",q:[
  ["t1","one","Quanti giorni scriviamo sul sito per un pezzo fatto su ordinazione?",["10–14 giorni","Circa 3 settimane","Altro"],"Avevi scritto «min 10+14 giorni». Se un pezzo ha tempi diversi, lo scrivi nella sua scheda."],
- ["t2","one","Lo stesso modello con cristalli di forma o dimensione diversa (per esempio Marquis grande o piccolo) è…",["Un pezzo diverso, con un suo codice","Una scelta dentro lo stesso pezzo"],"Ci dice se fare una scheda per ogni forma, oppure una scheda sola con la forma da scegliere."],
+ ["t2","one","Lo stesso modello con cristalli di forma o dimensione diversa (per esempio Marquis grande o piccolo) è…",["Un pezzo diverso","Una scelta dentro lo stesso pezzo"],"Ci dice se fare una scheda per ogni forma, oppure una scheda sola con la forma da scegliere."],
  ["t3","one","Vuoi offrire una placcatura più veloce, a pagamento, per chi ha fretta?",["Sì","No","Ne parliamo"],"Se sì, scrivi sotto quanto costa in più e quanti giorni fa risparmiare."],
  ["t4","one","Chi compra più pezzi dello stesso set ha uno sconto?",["Sì","No"],"Se sì, scrivi sotto di quanto."]
 ]},
@@ -229,7 +234,7 @@ const main=$("#main"),navEl=$("#nav"),st=$("#st");
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let A={};
 try{A=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){A={}}
-A.pezzi=A.pezzi||{};A._del=A._del||[];
+A.pezzi=A.pezzi||{};A._del=A._del||[];Object.values(A.pezzi).forEach(p=>{if(!Array.isArray(p.colx))p.colx=clean(p.colx);delete p.cod});
 const API="https://script.google.com/macros/s/AKfycbw_SfD2WHuvBBuRLevHbQyQjZSGsXAHPeqI1nU7hAZRQIj2wKANDggKhdMvOScahk30/exec",KEY="monnaluna-2026";
 let ready=false,mode="wait",cur=S[0].id;
 const OPEN=new Set();
@@ -262,7 +267,7 @@ function misText(p){
 }
 function missing(p){const r=[];if(!p.tipo)r.push("tipo");if(!num(p.prezzo))r.push("prezzo");if(!(p.foto||[]).length)r.push("foto");return r}
 function headTxt(p){
-  const a=[p.tipo,p.cod,p.set&&("set "+p.set)].filter(Boolean).join(" · ");
+  const a=[p.tipo,p.set&&("set "+p.set)].filter(Boolean).join(" · ");
   const f=(p.foto||[]).length,mi=missing(p);
   return {t:p.nome||"Pezzo senza nome",m:(a?a+" · ":"")+f+(f===1?" foto":" foto")+(p.vet?" · in prima pagina":""),miss:mi.length?"Manca: "+mi.join(", "):""};
 }
@@ -274,6 +279,14 @@ function misure(p){
   return `<p class="h">In centimetri; vanno bene anche i decimali, per esempio 2,5.</p><div class="g2">${TIPI[p.tipo].map(([k,l])=>`<label class="fld"><span>${l} (cm)</span><input class="in1" type="text" inputmode="decimal" data-p="${p.id}" data-m="${k}" value="${esc(m[k])}"></label>`).join("")}</div>`+
    (ex?`<p class="h" style="margin-top:14px">${ex[0]}</p>${chipsP(p,"chi",ex[1],1)}`:"");
 }
+function used(f,p){const s=new Set();if(f==="fin")FIN.forEach(x=>s.add(x));plist().forEach(q=>clean(q[f]).forEach(x=>s.add(x)));clean(p[f]).forEach(x=>s.delete(x));return [...s]}
+function rowsList(p,f){
+  const [lab,ph]=LISTS[f],arr=Array.isArray(p[f])?p[f]:[],sg=used(f,p);
+  return arr.map((v,i)=>`<div class="lr"><input class="in1" type="text" data-p="${p.id}" data-f="${f}" data-i="${i}" value="${esc(v)}" placeholder="${esc(ph)}" aria-label="${esc(lab)} ${i+1}"><button class="btn2 x" type="button" data-act="rmrow" data-id="${p.id}" data-f="${f}" data-i="${i}" aria-label="Togli ${esc(lab)} ${i+1}">✕</button></div>`).join("")+
+   `<div class="upr"><button class="btn2" type="button" data-act="addrow" data-id="${p.id}" data-f="${f}">+ Aggiungi ${esc(lab)}</button></div>`+
+   (sg.length?`<div class="chips sg"><span class="h" style="align-self:center;margin:0">Suggerimenti:</span>${sg.map(v=>`<button type="button" data-act="addval" data-id="${p.id}" data-f="${f}" data-val="${esc(v)}">+ ${esc(v)}</button>`).join("")}</div>`:"");
+}
+function relist(p,f,focusLast){const box=document.getElementById("rl-"+f+"-"+p.id);if(!box)return;box.innerHTML=rowsList(p,f);if(focusLast){const ins=box.querySelectorAll("input");if(ins.length)ins[ins.length-1].focus()}}
 function pcard(p){
   const o=OPEN.has(p.id),h=headTxt(p),noName=!num(p.nome);
   return `<div class="pz${o?" open":""}" id="pz-${p.id}">
@@ -281,11 +294,11 @@ function pcard(p){
   <button class="btn2" type="button" data-act="tog" data-id="${p.id}" aria-expanded="${o}" aria-controls="pb-${p.id}">${o?"Chiudi":"Apri"}</button></div>
   <div class="pzb" id="pb-${p.id}" ${o?"":"hidden"}>
    <div class="blk"><p class="ql">Tipo di pezzo</p>${chipsP(p,"tipo",Object.keys(TIPI),1)}</div>
-   <div class="blk g2">${fld(p,"nome","<b>Nome del pezzo</b>","es. Helix Ring")}${fld(p,"cod","Codice","es. ANL250_14")}${fld(p,"set","Set o collezione","es. Helix")}</div>
+   <div class="blk g2">${fld(p,"nome","<b>Nome del pezzo</b>","es. Helix Ring")}${fld(p,"set","Set o collezione","es. Helix")}</div>
    <div class="blk g2">${fld(p,"prezzo","<b>Prezzo al pubblico</b> (€, IVA inclusa)","","decimal")}${fld(p,"prezzoW","Prezzo wholesale (€, IVA esclusa)","se vuoi","decimal")}</div>
-   <div class="blk"><p class="ql">Finiture possibili</p>${chipsP(p,"fin",FIN)}</div>
+   <div class="blk"><p class="ql">Finiture possibili</p><p class="h">Una per riga. Premi «Aggiungi» per ogni finitura in più.</p><div id="rl-fin-${p.id}">${rowsList(p,"fin")}</div></div>
    <div class="blk"><p class="ql">Colori dei cristalli possibili</p><p class="h">Segna solo quelli che esistono per questo pezzo.</p>${chipsP(p,"col",COL)}
-    <div class="g2">${fld(p,"colx","Altri colori","")}${fld(p,"forma","Forma e dimensione del cristallo","es. Marquis grande")}</div></div>
+    <p class="h" style="margin-top:14px">Altri colori, uno per riga:</p><div id="rl-colx-${p.id}">${rowsList(p,"colx")}</div><div class="g2">${fld(p,"forma","Forma e dimensione del cristallo","es. Marquis grande")}</div></div>
    <div class="blk"><p class="ql">Misure</p><div id="mis-${p.id}">${misure(p)}</div><div class="g2">${fld(p,"peso","Peso in grammi (se lo sai)","","decimal")}</div></div>
    <div class="blk"><p class="ql">Disponibilità</p><div class="g2">${fld(p,"pronti","Pezzi pronti adesso","es. 2","numeric")}${fld(p,"real","Quanti ne puoi realizzare","es. 10 al mese")}${fld(p,"tempo","Tempo per farlo su ordinazione","se diverso dal solito")}</div>
     <label class="ck"><input type="checkbox" data-p="${p.id}" data-f="vet" ${p.vet?"checked":""}> Mettilo nella prima pagina del sito</label></div>
@@ -300,12 +313,14 @@ function pcard(p){
 function pezziHTML(){
   const L=plist(),names=L.map(p=>(p.nome||"").toLowerCase());
   const sug=VETRINA.filter(v=>!names.some(n=>n.includes(v.toLowerCase())));
-  return `<div class="pzbar"><button class="btn" type="button" data-act="add">+ Aggiungi un pezzo</button><span class="h" id="pcount">${L.length} ${L.length===1?"pezzo inserito":"pezzi inseriti"}</span></div>`+
+  return `<div class="note"><p class="ql" id="pzf-l" style="margin:0 0 4px">Hai già un file con i dati dei pezzi?</p><p style="margin:0">Se hai un PDF, un Excel, un CSV o qualsiasi altro file con le informazioni che vedi nella scheda qui sotto (tipo, nome, prezzo, finiture, colori, misure, disponibilità), perfetto: caricalo qui o mettilo nella cartella su Drive, e non serve compilare le schede. Se no, compila una scheda per ogni pezzo.</p>
+   <div class="upr"><label class="up">Carica il file<input type="file" multiple data-up="mater|m1" data-fold="catalogo" aria-labelledby="pzf-l"></label>${dlink("catalogo")}</div><ul class="fl" id="fl-mater-m1" aria-live="polite"></ul></div>
+   <p class="ql" style="margin-top:22px">Le schede dei pezzi</p><p class="h">Le foto si caricano dentro ogni scheda.</p><div class="pzbar"><button class="btn" type="button" data-act="add">+ Aggiungi un pezzo</button><span class="h" id="pcount">${L.length} ${L.length===1?"pezzo inserito":"pezzi inseriti"}</span></div>`+
    (sug.length?`<div class="sugg"><p class="h">I pezzi che hai scelto per la prima pagina: tocca un nome per cominciare da lì.</p><div class="chips">${sug.map(v=>`<button type="button" data-act="addname" data-name="${esc(v)}">+ ${esc(v)}</button>`).join("")}</div></div>`:"")+
    `<div id="plist">${L.length?L.map(pcard).join(""):`<p class="empty">Nessun pezzo ancora.</p>`}</div>`;
 }
-function newP(extra){const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const p=Object.assign({id,o:Date.now(),t:Date.now(),fin:[],col:[],m:{},foto:[]},extra||{});A.pezzi[id]=p;OPEN.add(id);return p}
-function rerenderPezzi(focusId){if(cur!=="pezzi")return;const box=main.querySelector("#pzwrap");if(box)box.innerHTML=pezziHTML();plist().forEach(p=>pfiles(p.id));if(focusId){const el=document.getElementById("pz-"+focusId);if(el){el.scrollIntoView({block:"start"});const n=el.querySelector('[data-f="nome"]');if(n)n.focus({preventScroll:true})}}}
+function newP(extra){const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const p=Object.assign({id,o:Date.now(),t:Date.now(),fin:[""],col:[],colx:[],m:{},foto:[]},extra||{});A.pezzi[id]=p;OPEN.add(id);return p}
+function rerenderPezzi(focusId){if(cur!=="pezzi")return;const box=main.querySelector("#pzwrap");if(box)box.innerHTML=pezziHTML();plist().forEach(p=>pfiles(p.id));files("mater","m1");if(focusId){const el=document.getElementById("pz-"+focusId);if(el){el.scrollIntoView({block:"start"});const n=el.querySelector('[data-f="nome"]');if(n)n.focus({preventScroll:true})}}}
 function head(p){const h=headTxt(p);const a=document.getElementById("pt-"+p.id),b=document.getElementById("pm-"+p.id),c=document.getElementById("pq-"+p.id);if(a)a.textContent=h.t;if(b)b.textContent=h.m;if(c)c.textContent=h.miss;
   const noName=!num(p.nome),up=document.getElementById("pup-"+p.id),hh=document.getElementById("pfh-"+p.id);
   if(up){up.classList.toggle("off",noName);up.querySelector("input").disabled=noName}
@@ -323,7 +338,7 @@ function show(){
    (s.n?`<p class="note">${esc(s.n)}</p>`:"")+(s.pz?`<div id="pzwrap">${pezziHTML()}</div>`:s.q.map(q=>card(s.id,q)).join(""))+(s.id==="fine2"?finale():"")+
    `<div class="pn">${i>0?`<a class="btn2" href="#${S[i-1].id}">← ${esc(S[i-1].t)}</a>`:"<span></span>"}${i<S.length-1?`<a class="btn" href="#${S[i+1].id}">${esc(S[i+1].t)} →</a>`:""}</div>`;
   fill();nav();bar();
-  if(s.pz)plist().forEach(p=>pfiles(p.id));
+  if(s.pz){plist().forEach(p=>pfiles(p.id));files("mater","m1")}
   if(main.getBoundingClientRect().top<0)main.scrollIntoView({block:"start"});
 }
 function grow(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"}
@@ -377,7 +392,7 @@ main.addEventListener("change",e=>{
   }
   if(inp.dataset.pup){
     const id=inp.dataset.pup,k="p|"+id,fs=[...inp.files];inp.value="";const p=A.pezzi[id];if(!p)return;
-    const sub=((p.cod?p.cod+" ":"")+(p.nome||"Pezzo")).trim();
+    const sub=(p.nome||"Pezzo").trim();
     fs.forEach(f=>{const it={n:f.name,st:"wait"};(P[k]=P[k]||[]).push(it);
       enqueue({f,it,folder:"prodotti",sub,render:()=>pfiles(id),done:o=>{P[k]=P[k].filter(x=>x!==it);const q=A.pezzi[id];if(!q)return;q.foto=(q.foto||[]).concat(f.name);if(o&&o.folder)q.cartella=o.folder;touchP(q)}})});
     pfiles(id);
@@ -388,6 +403,7 @@ main.addEventListener("input",e=>{
   if(el.dataset.p){
     const p=A.pezzi[el.dataset.p];if(!p)return;
     if(el.dataset.m){p.m=p.m||{};p.m[el.dataset.m]=el.value}
+    else if(el.dataset.i!==undefined){const f=el.dataset.f;if(!Array.isArray(p[f]))p[f]=clean(p[f]);p[f][+el.dataset.i]=el.value}
     else{const f=el.dataset.f;
       if(f==="vet")p.vet=el.checked;
       else if(el.type==="checkbox")p[f]=[...main.querySelectorAll('input[data-p="'+p.id+'"][data-f="'+f+'"]')].filter(x=>x.checked).map(x=>x.value);
@@ -414,16 +430,19 @@ main.addEventListener("click",e=>{
     const box=document.getElementById("pb-"+id),wr=document.getElementById("pz-"+id);
     box.hidden=!o;wr.classList.toggle("open",o);
     wr.querySelector('.pzh [data-act="tog"]').textContent=o?"Chiudi":"Apri";wr.querySelector('.pzh [data-act="tog"]').setAttribute("aria-expanded",o);
-    if(o)box.querySelectorAll("textarea").forEach(grow);else wr.scrollIntoView({block:"nearest"});
+    if(o){relist(p,"fin");relist(p,"colx");box.querySelectorAll("textarea").forEach(grow)}else wr.scrollIntoView({block:"nearest"});
   }
   else if(act==="dup"&&p){
-    const c=JSON.parse(JSON.stringify(p));delete c.id;delete c.o;delete c.t;delete c.cartella;c.foto=[];c.nome=(p.nome||"")+" (copia)";c.cod="";c.vet=false;c.pronti="";
+    const c=JSON.parse(JSON.stringify(p));delete c.id;delete c.o;delete c.t;delete c.cartella;c.foto=[];c.nome=(p.nome||"")+" (copia)";c.vet=false;c.pronti="";
     OPEN.delete(id);const n=newP(c);touchP(n);rerenderPezzi(n.id);
   }
   else if(act==="del"&&p){
     document.getElementById("pa-"+id).innerHTML=`<span class="h" style="margin:0;align-self:center">Eliminare «${esc(p.nome||"questo pezzo")}»?</span><button class="btn2 danger" type="button" data-act="delok" data-id="${id}">Sì, elimina</button><button class="btn2" type="button" data-act="delno" data-id="${id}">No</button>`;
   }
   else if(act==="delno"&&p){rerenderPezzi()}
+  else if(act==="addrow"&&p){const f=b.dataset.f;if(!Array.isArray(p[f]))p[f]=clean(p[f]);p[f].push("");relist(p,f,true);touchP(p)}
+  else if(act==="addval"&&p){const f=b.dataset.f;p[f]=clean(p[f]).concat(b.dataset.val);relist(p,f);touchP(p)}
+  else if(act==="rmrow"&&p){const f=b.dataset.f;if(!Array.isArray(p[f]))p[f]=clean(p[f]);p[f].splice(+b.dataset.i,1);relist(p,f);touchP(p)}
   else if(act==="delok"&&p){delete A.pezzi[id];OPEN.delete(id);if(!A._del.includes(id))A._del.push(id);local();queue("pezzi");rerenderPezzi();nav();bar()}
 });
 
@@ -435,8 +454,8 @@ function setMode(m){mode=m;if(m==="cloud")status("Salvate online: Guido le vede 
 const T={},busy={},again={};
 function queue(s){clearTimeout(T[s]);if(mode==="cloud")status("Salvataggio…");T[s]=setTimeout(()=>push(s),1200)}
 function psum(p){
-  const r=[p.tipo,p.nome+(p.cod?" ("+p.cod+")":""),p.set&&"set "+p.set,num(p.prezzo)&&"€ "+num(p.prezzo),num(p.prezzoW)&&"wholesale € "+num(p.prezzoW),
-   (p.fin||[]).length&&"finiture: "+p.fin.join(", "),((p.col||[]).length||num(p.colx))&&"cristalli: "+[...(p.col||[]),num(p.colx)].filter(Boolean).join(", "),num(p.forma)&&"forma: "+p.forma,
+  const r=[p.tipo,p.nome,p.set&&"set "+p.set,num(p.prezzo)&&"€ "+num(p.prezzo),num(p.prezzoW)&&"wholesale € "+num(p.prezzoW),
+   clean(p.fin).length&&"finiture: "+clean(p.fin).join(", "),((p.col||[]).length||clean(p.colx).length)&&"cristalli: "+[...(p.col||[]),...clean(p.colx)].join(", "),num(p.forma)&&"forma: "+p.forma,
    misText(p)&&"misure: "+misText(p),num(p.peso)&&"peso "+num(p.peso)+" g",num(p.pronti)&&"pronti: "+num(p.pronti),num(p.real)&&"realizzabili: "+num(p.real),num(p.tempo)&&"tempo: "+num(p.tempo),
    p.vet&&"in prima pagina",num(p.storia)&&"storia: "+num(p.storia),(p.foto||[]).length&&(p.foto.length+" foto")];
   return r.filter(Boolean).join(" · ");
@@ -501,7 +520,7 @@ show();
     Object.keys(rem).forEach(k=>{A[k]=Object.assign({},A[k]||{},rem[k])});
     let pushP=false;
     rdel.forEach(id=>{if(A.pezzi[id]&&!rp[id])delete A.pezzi[id];if(!A._del.includes(id))A._del.push(id)});
-    Object.entries(rp).forEach(([id,p])=>{const l=A.pezzi[id];if(!l||(p.t||0)>=(l.t||0))A.pezzi[id]=p;else pushP=true});
+    Object.entries(rp).forEach(([id,p])=>{const l=A.pezzi[id];if(!l||(p.t||0)>=(l.t||0)){if(!Array.isArray(p.colx))p.colx=clean(p.colx);A.pezzi[id]=p}else pushP=true});
     Object.keys(A.pezzi).forEach(id=>{if(!rp[id])pushP=true});
     local();ready=true;setMode("cloud");
     S.forEach(s=>{if(!s.pz&&!rem[s.id]&&Object.keys(A[s.id]||{}).length)push(s.id)});
