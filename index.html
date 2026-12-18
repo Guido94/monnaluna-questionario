@@ -38,7 +38,7 @@ a{color:var(--lap2)}button,input,textarea{font:inherit;color:inherit}
   <div class="in">
     <h1>Il nuovo sito di Monnaluna</h1>
     <p>Ciao Giovanna, questa è la seconda parte, con le cose che ancora ci mancano. Le risposte che ci hai già dato sono salvate: non serve rifarle.</p>
-    <p>La parte più importante sono <b>i pezzi</b>: una scheda per ognuno, con le sue foto. Le risposte si salvano da sole, quindi puoi fermarti e riprendere quando vuoi, anche da un altro dispositivo. Se qualcosa non è chiaro, lascialo in bianco e ne parliamo. Ci servirebbe tutto entro domenica.</p>
+    <p>La parte più importante sono <b>i pezzi</b>: una scheda per ognuno, con le sue foto. Le risposte si salvano da sole, quindi puoi fermarti e riprendere quando vuoi, anche da un altro dispositivo. Se qualcosa non è chiaro, lascialo in bianco e ne parliamo. Ci servirebbe tutto entro domenica. Se hai poco tempo, comincia dai pezzi e dalle foto: il resto si può fare anche dopo.</p>
     <div class="meter" aria-hidden="true"><i id="bar"></i></div>
     <div class="row"><b id="tot"></b><span id="st" role="status">Collegamento in corso…</span></div>
     <div class="row"><button class="btn2" type="button" data-copy>Copia le risposte</button></div>
@@ -211,7 +211,7 @@ const S=[
  ["m3","files","Le foto del servizio sposa del 3 giugno",0,"Anche tante: scegliamo noi le migliori.","matrimoni"],
  ["m8","files","Le foto dei pezzi",0,"Su sfondo neutro, dettagli, varianti di colore. Se le hai già messe nelle schede dei pezzi non serve ricaricarle. Se usi la cartella Drive, meglio una sottocartella per ogni pezzo, con il suo nome.","prodotti"],
  ["m4","files","Le foto dei pezzi indossati dalle modelle",0,0,"indossate"],
- ["m5","files","Foto e video del laboratorio, del negozio e delle storie «Production»",0,0,"lab"],
+ ["m5","files","Foto e video del laboratorio e del negozio, tuoi ritratti e le storie «Production»",0,"Servono per la pagina sulla tua storia e sul laboratorio.","lab"],
  ["m6","files","Gli articoli di Forbes, La Nazione e The Florentine","Oppure scrivi qui i link agli articoli",0,"documenti"],
  ["m7","files","Il file con i contatti della newsletter",0,"Quello Excel: gli iscritti di Wix li prendiamo noi.","documenti"]
 ]},
@@ -299,7 +299,7 @@ function pcard(p){
    <div class="blk"><p class="ql">Colori dei cristalli possibili</p><p class="h">Segna solo quelli che esistono per questo pezzo.</p>${chipsP(p,"col",COL)}
     <p class="h" style="margin-top:14px">Altri colori, uno per riga:</p><div id="rl-colx-${p.id}">${rowsList(p,"colx")}</div><div class="g2">${fld(p,"forma","Forma e dimensione del cristallo","es. Marquis grande")}</div></div>
    <div class="blk"><p class="ql">Misure</p><div id="mis-${p.id}">${misure(p)}</div><div class="g2">${fld(p,"peso","Peso in grammi (se lo sai)","","decimal")}</div></div>
-   <div class="blk"><p class="ql">Disponibilità</p><div class="g2">${fld(p,"pronti","Pezzi pronti adesso","es. 2","numeric")}${fld(p,"real","Quanti ne puoi realizzare","es. 10 al mese")}${fld(p,"tempo","Tempo per farlo su ordinazione","se diverso dal solito")}</div>
+   <div class="blk"><p class="ql">Disponibilità</p><div class="g2">${fld(p,"pronti","Pezzi pronti adesso: quali e quanti","es. 2 oro rosa emerald, 1 oro giallo jet")}${fld(p,"real","Quanti ne puoi realizzare","es. 10 al mese")}${fld(p,"tempo","Tempo per farlo su ordinazione","se diverso dal solito")}</div>
     <label class="ck"><input type="checkbox" data-p="${p.id}" data-f="vet" ${p.vet?"checked":""}> Mettilo nella prima pagina del sito</label></div>
    <div class="blk"><label class="ql" for="ps-${p.id}">Storia o ispirazione</label><p class="h">Anche poche parole, anche in italiano.</p><textarea id="ps-${p.id}" rows="2" data-p="${p.id}" data-f="storia">${esc(p.storia)}</textarea></div>
    <div class="blk"><p class="ql" id="pfl-${p.id}">Foto di questo pezzo</p><p class="h" id="pfh-${p.id}">${noName?"Scrivi prima il nome del pezzo, così le foto finiscono nella sua cartella.":"Tutte le foto che hai, anche delle varianti di colore. Finiscono nella cartella «2 Foto prodotti»."}</p>
